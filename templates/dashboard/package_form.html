@@ -1,0 +1,30 @@
+{% extends 'dashboard/_base.html' %}
+{% block dashboard_content %}
+<h2 class="font-display mb-4">{% if instance %}Edit{% else %}New{% endif %} Package</h2>
+<div class="card p-4" style="max-width:700px">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
+    </div>
+    {% endfor %}
+
+    <hr>
+    <h6 class="fw-semibold mb-3">Package Features <span class="text-muted small">(e.g. "5 edited pictures", "4 retouched photos")</span></h6>
+    {{ formset.management_form }}
+    {% for f in formset %}
+    <div class="row g-2 align-items-center mb-2">
+      <div class="col-8">{{ f.text }}</div>
+      <div class="col-2">{{ f.order }}</div>
+      <div class="col-2">{% if f.instance.pk %}{{ f.DELETE }} <label class="small">Delete</label>{% endif %}</div>
+      {{ f.id }}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-brand mt-3">Save Package</button>
+  </form>
+</div>
+{% endblock %}

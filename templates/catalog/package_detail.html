@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        {% if package.image %}
+        <img src="{{ package.image.url }}" class="img-fluid rounded" alt="{{ package.name }}">
+        {% else %}
+        <div class="d-flex align-items-center justify-content-center bg-white border" style="height:360px;"><i class="bi bi-camera display-1 text-muted"></i></div>
+        {% endif %}
+      </div>
+      <div class="col-lg-6">
+        <span class="badge badge-category mb-2">{{ package.category.name }}</span>
+        <h1 class="font-display">{{ package.name }}</h1>
+        {% if package.duration %}<p class="text-muted"><i class="bi bi-clock me-1"></i>{{ package.duration }}</p>{% endif %}
+        <p>{{ package.description|default:package.short_description }}</p>
+
+        {% if package.features.all %}
+        <h6 class="fw-semibold mt-4">What's included</h6>
+        <ul>
+          {% for f in package.features.all %}<li>{{ f.text }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="d-flex align-items-center justify-content-between border-top pt-4 mt-4">
+          <div>
+            <div class="price-tag">GHS {{ package.price }}</div>
+            <div class="text-muted small">Deposit to book: GHS {{ package.deposit_amount }}</div>
+          </div>
+          <form action="{% url 'orders:cart_add' package.id %}" method="post" class="d-flex align-items-center gap-2">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <input type="number" name="quantity" value="1" min="1" class="form-control" style="width:80px">
+            <button type="submit" class="btn btn-brand"><i class="bi bi-bag-plus me-1"></i>Select Package</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    {% if related %}
+    <div class="mt-5 pt-4 border-top">
+      <h5 class="font-display mb-3">More from {{ package.category.name }}</h5>
+      <div class="row g-4">
+        {% for package in related %}
+        <div class="col-md-4">{% include 'catalog/_package_card.html' %}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

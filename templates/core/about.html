@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container" style="max-width:760px">
+    <div class="section-eyebrow">About us</div>
+    <h1 class="font-display mb-4">The studio behind the lens</h1>
+    <p>{{ SITE_NAME }} is a full-service creative studio offering photography, graphic design, video editing, drone cinematography and immersive 360&deg; shoots. We work with individuals, couples, brands and events across Ghana to produce visuals that tell a real story.</p>
+    <p>Every booking starts with picking one or more packages, a 50% deposit to lock in your date, and a dedicated team assigned to your project from planning to delivery.</p>
+    <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="btn btn-brand mt-3"><i class="bi bi-whatsapp me-1"></i> Chat with us on WhatsApp</a>
+  </div>
+</section>
+{% endblock %}

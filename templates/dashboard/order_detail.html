@@ -1,0 +1,58 @@
+{% extends 'dashboard/_base.html' %}
+{% block dashboard_content %}
+<h2 class="font-display mb-4">Order #{{ order.id }}</h2>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card p-4 mb-4">
+      <h6 class="fw-semibold mb-3">Customer Details</h6>
+      <p class="small mb-1"><strong>Name:</strong> {{ order.user.display_name }}</p>
+      <p class="small mb-1"><strong>Phone:</strong> {{ order.contact_phone }}</p>
+      <p class="small mb-1"><strong>Location:</strong> {{ order.location }}</p>
+      {% if order.preferred_date %}<p class="small mb-1"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
+      {% if order.notes %}<p class="small mb-0"><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
+      <a href="https://wa.me/{{ order.contact_phone }}" target="_blank" class="btn btn-success btn-sm mt-3"><i class="bi bi-whatsapp me-1"></i>Message Customer</a>
+    </div>
+
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Items</h6>
+      <table class="table table-sm">
+        <thead><tr><th>Package</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for item in order.items.all %}
+          <tr><td>{{ item.package_name }}</td><td>{{ item.quantity }}</td><td>GHS {{ item.unit_price }}</td><td>GHS {{ item.subtotal }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="d-flex justify-content-between fw-semibold border-top pt-2"><span>Total</span><span>GHS {{ order.total_amount }}</span></div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card p-4 mb-4">
+      <h6 class="fw-semibold mb-3">Update Status</h6>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.status }}
+        <button type="submit" class="btn btn-brand w-100 mt-3">Save Status</button>
+      </form>
+    </div>
+
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Payment Info</h6>
+      {% for payment in order.payments.all %}
+      <div class="border-bottom pb-2 mb-2">
+        <div class="d-flex justify-content-between small">
+          <span>{{ payment.get_payment_type_display }}</span>
+          {% if payment.status == 'successful' %}<span class="badge bg-success">Successful</span>
+          {% elif payment.status == 'failed' %}<span class="badge bg-danger">Failed</span>
+          {% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}
+        </div>
+        <div class="text-muted small">GHS {{ payment.amount }} &middot; {{ payment.phone_number }} &middot; {{ payment.created_at|date:"d M Y H:i" }}</div>
+      </div>
+      {% empty %}
+      <p class="text-muted small">No payments recorded yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

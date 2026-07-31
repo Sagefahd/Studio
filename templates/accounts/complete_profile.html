@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-badge display-5" style="color:var(--gold)"></i>
+        <h3 class="font-display mt-2">Complete Your Profile</h3>
+        <p class="text-muted small">We need these details before you can place an order.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-brand w-100 mt-2">Save &amp; Continue</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

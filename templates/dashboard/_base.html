@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-lg-2 mb-4">
+      <div class="card p-3">
+        <div class="fw-bold font-display mb-3" style="color:var(--rust)">Owner Dashboard</div>
+        <div class="nav flex-column gap-1">
+          <a class="nav-link px-2 py-2 rounded {% if active == 'overview' %}bg-light fw-semibold{% endif %}" href="{% url 'dashboard:overview' %}"><i class="bi bi-speedometer2 me-2"></i>Overview</a>
+          <a class="nav-link px-2 py-2 rounded {% if active == 'orders' %}bg-light fw-semibold{% endif %}" href="{% url 'dashboard:order_list' %}"><i class="bi bi-receipt me-2"></i>Orders &amp; Payments</a>
+          <a class="nav-link px-2 py-2 rounded {% if active == 'categories' %}bg-light fw-semibold{% endif %}" href="{% url 'dashboard:category_list' %}"><i class="bi bi-collection me-2"></i>Categories</a>
+          <a class="nav-link px-2 py-2 rounded {% if active == 'packages' %}bg-light fw-semibold{% endif %}" href="{% url 'dashboard:package_list' %}"><i class="bi bi-box-seam me-2"></i>Packages</a>
+          <a class="nav-link px-2 py-2 rounded {% if active == 'announcements' %}bg-light fw-semibold{% endif %}" href="{% url 'dashboard:announcement_list' %}"><i class="bi bi-megaphone me-2"></i>Announcements</a>
+          <a class="nav-link px-2 py-2 rounded {% if active == 'customers' %}bg-light fw-semibold{% endif %}" href="{% url 'dashboard:customer_list' %}"><i class="bi bi-people me-2"></i>Customers</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-10">
+      {% block dashboard_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

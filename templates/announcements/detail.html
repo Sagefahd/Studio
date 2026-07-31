@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container" style="max-width:760px">
+    {% if announcement.is_upcoming %}<span class="badge bg-warning text-dark mb-2">Upcoming Event &middot; {{ announcement.event_date|date:"d M Y, H:i" }}</span>{% endif %}
+    <h1 class="font-display mb-3">{{ announcement.title }}</h1>
+    {% if announcement.image %}<img src="{{ announcement.image.url }}" class="img-fluid rounded mb-4" alt="{{ announcement.title }}">{% endif %}
+    <p style="white-space:pre-line">{{ announcement.body }}</p>
+    <a href="{% url 'announcements:list' %}" class="btn btn-outline-brand mt-3">&larr; Back to Announcements</a>
+  </div>
+</section>
+{% endblock %}

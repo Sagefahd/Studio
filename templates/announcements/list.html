@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container">
+    <h1 class="section-title font-display">Announcements &amp; Events</h1>
+    <div class="row g-4">
+      {% for a in announcements %}
+      <div class="col-md-6">
+        <div class="card announcement-card h-100 p-4">
+          {% if a.is_upcoming %}<span class="badge bg-warning text-dark mb-2 align-self-start">Upcoming Event &middot; {{ a.event_date|date:"d M Y, H:i" }}</span>{% endif %}
+          <h5 class="font-display">{{ a.title }}</h5>
+          <p class="text-muted small">{{ a.body|truncatewords:30 }}</p>
+          <a href="{% url 'announcements:detail' a.pk %}" class="small fw-semibold">Read more &rarr;</a>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted">No announcements at the moment. Check back soon!</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

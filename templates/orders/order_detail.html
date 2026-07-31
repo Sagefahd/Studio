@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container">
+    <h1 class="section-title font-display">Order #{{ order.id }}</h1>
+    <span class="badge bg-secondary mb-3">{{ order.get_status_display }}</span>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card p-4 mb-4">
+          <h6 class="fw-semibold mb-3">Items</h6>
+          {% for item in order.items.all %}
+          <div class="d-flex justify-content-between small mb-2">
+            <span>{{ item.quantity }} &times; {{ item.package_name }}</span>
+            <span>GHS {{ item.subtotal }}</span>
+          </div>
+          {% endfor %}
+          <hr>
+          <div class="d-flex justify-content-between fw-semibold"><span>Total</span><span>GHS {{ order.total_amount }}</span></div>
+        </div>
+
+        <div class="card p-4">
+          <h6 class="fw-semibold mb-3">Booking Details</h6>
+          <p class="small mb-1"><strong>Contact:</strong> {{ order.contact_phone }}</p>
+          <p class="small mb-1"><strong>Location:</strong> {{ order.location }}</p>
+          {% if order.preferred_date %}<p class="small mb-1"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
+          {% if order.notes %}<p class="small mb-0"><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <h6 class="fw-semibold mb-3">Payment</h6>
+          <div class="d-flex justify-content-between small mb-2">
+            <span>Deposit (50%)</span>
+            <span>{% if order.deposit_paid %}<span class="text-success"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.deposit_amount }}{% endif %}</span>
+          </div>
+          {% if not order.deposit_paid %}
+          <a href="{% url 'payments:pay_deposit' order.id %}" class="btn btn-momo w-100 mb-3">Pay Deposit</a>
+          {% endif %}
+
+          <div class="d-flex justify-content-between small mb-2">
+            <span>Balance</span>
+            <span>
+              {% if order.balance_paid %}<span class="text-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
+              {% else %}GHS {{ order.balance_amount }}{% endif %}
+            </span>
+          </div>
+          {% if order.deposit_paid and not order.balance_paid %}
+          <a href="{% url 'payments:pay_balance' order.id %}" class="btn btn-momo w-100">Pay Balance</a>
+          {% endif %}
+
+          <hr>
+          <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hi%2C%20I%20have%20a%20question%20about%20order%20%23{{ order.id }}" target="_blank" class="btn btn-success w-100"><i class="bi bi-whatsapp me-1"></i> Ask about this order</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

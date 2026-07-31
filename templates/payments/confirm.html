@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="auth-card text-center">
+      {% if payment.status == 'successful' %}
+        <i class="bi bi-check-circle-fill display-4 text-success"></i>
+        <h3 class="font-display mt-3">Payment Successful</h3>
+        <p class="text-muted">GHS {{ payment.amount }} received for Order #{{ payment.order.id }}.</p>
+        <a href="{% url 'orders:order_detail' payment.order.id %}" class="btn btn-brand mt-2">View Order</a>
+      {% elif payment.status == 'failed' %}
+        <i class="bi bi-x-circle-fill display-4 text-danger"></i>
+        <h3 class="font-display mt-3">Payment Failed</h3>
+        <p class="text-muted">{{ payment.provider_message|default:"Please try again." }}</p>
+        <a href="{% url 'orders:order_detail' payment.order.id %}" class="btn btn-outline-brand mt-2">Back to Order</a>
+      {% else %}
+        <i class="bi bi-hourglass-split display-4" style="color:var(--gold)"></i>
+        <h3 class="font-display mt-3">Waiting for Approval</h3>
+        <p class="text-muted">Please approve the payment prompt on your phone, then refresh this page.</p>
+        <a href="{% url 'payments:confirm' payment.id %}" class="btn btn-momo mt-2">I've Approved &mdash; Refresh Status</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

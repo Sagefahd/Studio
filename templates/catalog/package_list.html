@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container">
+    <div class="section-eyebrow">Book a service</div>
+    <h1 class="section-title font-display">Our Packages</h1>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="{% url 'catalog:package_list' %}" class="category-pill {% if not selected_category %}active{% endif %}">All</a>
+      {% for cat in categories %}
+      <a href="?category={{ cat.slug }}" class="category-pill {% if selected_category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      {% for package in packages %}
+      <div class="col-md-6 col-lg-4">{% include 'catalog/_package_card.html' %}</div>
+      {% empty %}
+      <p class="text-muted">No packages available in this category yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'dashboard/_base.html' %}
+{% block dashboard_content %}
+<h2 class="font-display mb-4">Business Overview</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat-card"><div class="stat-value">{{ total_orders }}</div><div class="stat-label">Total Orders</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-value">GHS {{ total_revenue }}</div><div class="stat-label">Revenue Collected</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-value">{{ pending_deposits }}</div><div class="stat-label">Pending Deposits</div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-value">GHS {{ outstanding_balances }}</div><div class="stat-label">Outstanding Balances</div></div></div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Monthly Revenue</h6>
+      <canvas id="revenueChart" height="120"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Orders by Status</h6>
+      <canvas id="statusChart" height="160"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Revenue by Service Category</h6>
+      <canvas id="categoryChart" height="120"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Top Packages</h6>
+      <ul class="list-group list-group-flush">
+        {% for p in top_packages %}
+        <li class="list-group-item d-flex justify-content-between px-0">
+          <span>{{ p.items__package__name }}</span>
+          <span class="badge bg-secondary">{{ p.count }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item px-0 text-muted">No orders yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Recent Orders</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td><a href="{% url 'dashboard:order_detail' order.id %}">#{{ order.id }}</a></td>
+              <td>{{ order.user.display_name }}</td>
+              <td>GHS {{ order.total_amount }}</td>
+              <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <h6 class="fw-semibold mb-3">Recent Payments</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Order</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for p in recent_payments %}
+            <tr>
+              <td><a href="{% url 'dashboard:order_detail' p.order.id %}">#{{ p.order.id }}</a></td>
+              <td>{{ p.get_payment_type_display }}</td>
+              <td>GHS {{ p.amount }}</td>
+              <td>
+                {% if p.status == 'successful' %}<span class="badge bg-success">Paid</span>
+                {% elif p.status == 'failed' %}<span class="badge bg-danger">Failed</span>
+                {% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('revenueChart'), {
+  type: 'line',
+  data: {
+    labels: {{ month_labels_json|safe }},
+    datasets: [{ label: 'Revenue (GHS)', data: {{ month_totals_json|safe }}, borderColor: '#b5482a', backgroundColor: 'rgba(181,72,42,.12)', fill: true, tension: .3 }]
+  },
+  options: { plugins: { legend: { display: false } } }
+});
+new Chart(document.getElementById('statusChart'), {
+  type: 'doughnut',
+  data: {
+    labels: {{ status_labels_json|safe }},
+    datasets: [{ data: {{ status_counts_json|safe }}, backgroundColor: ['#c9a24b','#b5482a','#1a1714','#8a8074','#e4c983','#943a22'] }]
+  }
+});
+new Chart(document.getElementById('categoryChart'), {
+  type: 'bar',
+  data: {
+    labels: {{ category_labels_json|safe }},
+    datasets: [{ label: 'Revenue (GHS)', data: {{ category_totals_json|safe }}, backgroundColor: '#c9a24b' }]
+  },
+  options: { plugins: { legend: { display: false } } }
+});
+</script>
+{% endblock %}

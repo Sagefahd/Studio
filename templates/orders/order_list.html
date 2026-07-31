@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container">
+    <h1 class="section-title font-display">My Orders</h1>
+    {% if orders %}
+    <div class="table-responsive">
+      <table class="table bg-white align-middle">
+        <thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.created_at|date:"d M Y" }}</td>
+            <td>GHS {{ order.total_amount }}</td>
+            <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
+            <td><a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-outline-brand">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted">You haven't placed any orders yet.</p>
+    <a href="{% url 'catalog:package_list' %}" class="btn btn-brand">Browse Packages</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'dashboard/_base.html' %}
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="font-display mb-0">Announcements</h2>
+  <a href="{% url 'dashboard:announcement_create' %}" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New Announcement</a>
+</div>
+<div class="card p-3">
+  <table class="table align-middle">
+    <thead><tr><th>Title</th><th>Event Date</th><th>Published</th><th></th></tr></thead>
+    <tbody>
+      {% for a in announcements %}
+      <tr>
+        <td>{{ a.title }}</td>
+        <td>{{ a.event_date|date:"d M Y H:i"|default:"—" }}</td>
+        <td>{% if a.is_published %}<span class="badge bg-success">Published</span>{% else %}<span class="badge bg-secondary">Draft</span>{% endif %}</td>
+        <td>
+          <a href="{% url 'dashboard:announcement_edit' a.pk %}" class="btn btn-sm btn-outline-brand">Edit</a>
+          <a href="{% url 'dashboard:announcement_delete' a.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="text-muted text-center py-4">No announcements yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

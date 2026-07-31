@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h1 class="section-title font-display">Booking Details</h1>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-brand w-100 mt-2">Continue to Payment</button>
+        </form>
+      </div>
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <h5 class="font-display mb-3">Order Summary</h5>
+          {% for item in cart %}
+          <div class="d-flex justify-content-between small mb-2">
+            <span>{{ item.quantity }} &times; {{ item.package.name }}</span>
+            <span>GHS {{ item.subtotal }}</span>
+          </div>
+          {% endfor %}
+          <hr>
+          <div class="d-flex justify-content-between fw-semibold">
+            <span>Total</span><span>GHS {{ cart.total }}</span>
+          </div>
+          <div class="d-flex justify-content-between text-muted small mt-1">
+            <span>Deposit due now (50%)</span><span>GHS {{ deposit_total }}</span>
+          </div>
+          <div class="alert alert-warning small mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i> You'll pay 50% now to book, and settle the balance after your service is delivered.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

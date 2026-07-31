@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <i class="bi bi-camera-fill display-5" style="color:var(--gold)"></i>
+        <h3 class="font-display mt-2">Login / Sign up</h3>
+        <p class="text-muted small">We'll text you a one-time code to verify your number.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <label class="form-label small fw-semibold">Phone Number</label>
+        {{ form.phone_number }}
+        {% if form.phone_number.errors %}<div class="text-danger small mt-1">{{ form.phone_number.errors|join:", " }}</div>{% endif %}
+        <button type="submit" class="btn btn-brand w-100 mt-3">Send Code</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

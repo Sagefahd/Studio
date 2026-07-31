@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="filmstrip"></div>
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="eyebrow mb-3">Photography &middot; Design &middot; Video &middot; Drone &middot; 360&deg;</div>
+        <h1 class="mb-3">We capture your <span class="accent">story</span>, frame by frame.</h1>
+        <p class="lead mb-4">From studio portraits to aerial drone shoots and immersive 360&deg; tours — pick a package, book your date, and pay just half upfront to secure it.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'catalog:package_list' %}" class="btn btn-accent btn-lg px-4">Browse Packages</a>
+          <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-whatsapp me-1"></i> Ask us anything</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="filmstrip"></div>
+
+{% if announcements %}
+<section class="container py-5">
+  <div class="section-eyebrow">What's happening</div>
+  <h2 class="section-title font-display">Announcements &amp; Upcoming Events</h2>
+  <div class="row g-3">
+    {% for a in announcements %}
+    <div class="col-md-4">
+      <div class="card announcement-card h-100 p-3">
+        {% if a.is_upcoming %}<span class="badge bg-warning text-dark mb-2">Upcoming Event</span>{% endif %}
+        <h5 class="font-display">{{ a.title }}</h5>
+        <p class="text-muted small mb-2">{{ a.body|truncatewords:20 }}</p>
+        <a href="{% url 'announcements:detail' a.pk %}" class="small fw-semibold">Read more &rarr;</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="container py-4">
+  <div class="section-eyebrow">Our services</div>
+  <h2 class="section-title font-display">What we do</h2>
+  <div class="row g-4">
+    {% for cat in categories %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <a href="{{ cat.get_absolute_url }}" class="text-decoration-none">
+        <div class="card service-tile text-center h-100 p-4">
+          <i class="bi {{ cat.icon|default:'bi-camera' }} display-6 mb-2" style="color:var(--rust)"></i>
+          <div class="fw-semibold" style="color:var(--ink)">{{ cat.name }}</div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if featured_packages %}
+<section class="container py-5">
+  <div class="section-eyebrow">Popular choices</div>
+  <h2 class="section-title font-display">Featured Packages</h2>
+  <div class="row g-4">
+    {% for pkg in featured_packages %}
+    <div class="col-md-6 col-lg-4">
+      {% include 'catalog/_package_card.html' with package=pkg %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="py-5" style="background:var(--paper)">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <i class="bi bi-1-circle display-5" style="color:var(--gold)"></i>
+        <h5 class="font-display mt-3">Choose your package(s)</h5>
+        <p class="text-muted small">Mix and match photoshoots, design, video, drone or 360&deg; packages.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-2-circle display-5" style="color:var(--gold)"></i>
+        <h5 class="font-display mt-3">Pay 50% to book</h5>
+        <p class="text-muted small">Secure your date with a deposit via MTN MoMo — settle the rest after your service.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-3-circle display-5" style="color:var(--gold)"></i>
+        <h5 class="font-display mt-3">We deliver</h5>
+        <p class="text-muted small">Our team handles your shoot or project, then you settle the balance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
