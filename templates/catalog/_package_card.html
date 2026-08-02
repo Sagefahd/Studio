@@ -1,24 +1,23 @@
-<div class="card package-card h-100 position-relative">
-  <div class="img-wrap">
+<a href="{{ package.get_absolute_url }}" class="group bg-white rounded-2xl border border-forest/10 overflow-hidden hover:shadow-lg transition flex flex-col">
+  <div class="aspect-[4/3] bg-forest/5 relative overflow-hidden">
     {% if package.image %}
-      <img src="{{ package.image.url }}" class="card-img-top" alt="{{ package.name }}">
+      <img src="{{ package.image.url }}" alt="{{ package.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
     {% else %}
-      <div class="card-img-top d-flex align-items-center justify-content-center"><i class="bi bi-camera display-4 text-muted"></i></div>
+      <div class="w-full h-full flex items-center justify-center text-forest/20"><i class="bi bi-camera text-4xl"></i></div>
     {% endif %}
+    <span class="absolute top-2 left-2 bg-forest/90 text-gold-light text-[11px] font-semibold px-2 py-1 rounded-full">{{ package.category.name }}</span>
   </div>
-  <div class="card-body d-flex flex-column">
-    <span class="badge badge-category align-self-start mb-2">{{ package.category.name }}</span>
-    <h5 class="font-display">{{ package.name }}</h5>
-    {% if package.short_description %}<p class="text-muted small">{{ package.short_description }}</p>{% endif %}
+  <div class="p-4 flex-1 flex flex-col">
+    <h3 class="font-display font-bold text-base mb-1">{{ package.name }}</h3>
+    {% if package.short_description %}<p class="text-xs text-forest/60 mb-2 line-clamp-2">{{ package.short_description }}</p>{% endif %}
     {% if package.features.all %}
-    <ul class="small text-muted mb-3 ps-3">
-      {% for f in package.features.all|slice:":4" %}<li>{{ f.text }}</li>{% endfor %}
+    <ul class="text-xs text-forest/60 mb-3 space-y-0.5">
+      {% for f in package.features.all|slice:":3" %}<li class="flex gap-1"><i class="bi bi-check2 text-gold"></i>{{ f.text }}</li>{% endfor %}
     </ul>
     {% endif %}
-    <div class="mt-auto d-flex justify-content-between align-items-center">
-      <span class="price-tag">GHS {{ package.price }}</span>
-      <a href="{{ package.get_absolute_url }}" class="btn btn-brand btn-sm position-relative z-2">View Details</a>
+    <div class="mt-auto flex items-center justify-between pt-2">
+      <span class="font-display font-bold text-clayred">GHS {{ package.price }}</span>
+      <span class="text-xs font-semibold text-gold group-hover:underline">View &rarr;</span>
     </div>
   </div>
-  <a href="{{ package.get_absolute_url }}" class="stretched-link" aria-label="View {{ package.name }}"></a>
-</div>
+</a>

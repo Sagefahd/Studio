@@ -1,30 +1,35 @@
 {% extends 'dashboard/_base.html' %}
+{% block title %}{% if instance %}Edit{% else %}New{% endif %} Package — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h2 class="font-display mb-4">{% if instance %}Edit{% else %}New{% endif %} Package</h2>
-<div class="card p-4" style="max-width:700px">
-  <form method="post" enctype="multipart/form-data">
+<h1 class="font-display text-2xl font-bold mb-6">{% if instance %}Edit{% else %}New{% endif %} Package</h1>
+<div class="bg-white rounded-2xl border border-forest/10 p-6 max-w-2xl">
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
     {% csrf_token %}
     {% for field in form %}
-    <div class="mb-3">
-      <label class="form-label small fw-semibold">{{ field.label }}</label>
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
       {{ field }}
-      {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
+      {% if field.errors %}<p class="text-clayred text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
     </div>
     {% endfor %}
 
-    <hr>
-    <h6 class="fw-semibold mb-3">Package Features <span class="text-muted small">(e.g. "5 edited pictures", "4 retouched photos")</span></h6>
-    {{ formset.management_form }}
-    {% for f in formset %}
-    <div class="row g-2 align-items-center mb-2">
-      <div class="col-8">{{ f.text }}</div>
-      <div class="col-2">{{ f.order }}</div>
-      <div class="col-2">{% if f.instance.pk %}{{ f.DELETE }} <label class="small">Delete</label>{% endif %}</div>
-      {{ f.id }}
+    <div class="border-t border-forest/10 pt-4">
+      <h2 class="font-semibold mb-1">Package Features</h2>
+      <p class="text-xs text-forest/50 mb-3">e.g. "5 edited pictures", "4 retouched photos"</p>
+      {{ formset.management_form }}
+      <div class="space-y-2">
+        {% for f in formset %}
+        <div class="flex items-center gap-2">
+          <div class="flex-1">{{ f.text }}</div>
+          <div class="w-20">{{ f.order }}</div>
+          {% if f.instance.pk %}<label class="flex items-center gap-1 text-xs text-clayred">{{ f.DELETE }} Delete</label>{% endif %}
+          {{ f.id }}
+        </div>
+        {% endfor %}
+      </div>
     </div>
-    {% endfor %}
 
-    <button type="submit" class="btn btn-brand mt-3">Save Package</button>
+    <button type="submit" class="bg-forest hover:bg-forest-light text-sand font-semibold px-6 py-2.5 rounded-full transition mt-2">Save Package</button>
   </form>
 </div>
 {% endblock %}

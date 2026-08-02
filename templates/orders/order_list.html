@@ -1,30 +1,23 @@
 {% extends 'base.html' %}
+{% block title %}My Orders — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="filmstrip"></div>
-<section class="py-5">
-  <div class="container">
-    <h1 class="section-title font-display">My Orders</h1>
-    {% if orders %}
-    <div class="table-responsive">
-      <table class="table bg-white align-middle">
-        <thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
-        <tbody>
-          {% for order in orders %}
-          <tr>
-            <td>#{{ order.id }}</td>
-            <td>{{ order.created_at|date:"d M Y" }}</td>
-            <td>GHS {{ order.total_amount }}</td>
-            <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
-            <td><a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-outline-brand">View</a></td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    {% else %}
-    <p class="text-muted">You haven't placed any orders yet.</p>
-    <a href="{% url 'catalog:package_list' %}" class="btn btn-brand">Browse Packages</a>
-    {% endif %}
-  </div>
-</section>
+<h1 class="font-display text-2xl font-bold mb-6">My Orders</h1>
+
+{% if orders %}
+<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+  {% for order in orders %}
+  <a href="{% url 'orders:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-forest/5 transition text-sm flex-wrap gap-2">
+    <span class="font-medium">Order #{{ order.id }}</span>
+    <span class="text-forest/50">{{ order.created_at|date:"M d, Y" }}</span>
+    <span class="font-semibold">GHS {{ order.total_amount }}</span>
+    <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-16">
+  <p class="text-forest/60 mb-4">You haven't placed any orders yet.</p>
+  <a href="{% url 'catalog:package_list' %}" class="text-gold font-semibold hover:underline">Browse Packages &rarr;</a>
+</div>
+{% endif %}
 {% endblock %}

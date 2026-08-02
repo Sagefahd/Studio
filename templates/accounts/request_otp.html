@@ -1,21 +1,20 @@
 {% extends 'base.html' %}
+{% block title %}Login / Sign up — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="py-5">
-  <div class="container">
-    <div class="auth-card">
-      <div class="text-center mb-4">
-        <i class="bi bi-camera-fill display-5" style="color:var(--gold)"></i>
-        <h3 class="font-display mt-2">Login / Sign up</h3>
-        <p class="text-muted small">We'll text you a one-time code to verify your number.</p>
-      </div>
-      <form method="post">
-        {% csrf_token %}
-        <label class="form-label small fw-semibold">Phone Number</label>
-        {{ form.phone_number }}
-        {% if form.phone_number.errors %}<div class="text-danger small mt-1">{{ form.phone_number.errors|join:", " }}</div>{% endif %}
-        <button type="submit" class="btn btn-brand w-100 mt-3">Send Code</button>
-      </form>
-    </div>
+<div class="max-w-md mx-auto bg-white rounded-2xl border border-forest/10 p-8 mt-8">
+  <div class="text-center mb-6">
+    <i class="bi bi-camera-fill text-4xl text-gold"></i>
+    <h1 class="font-display text-2xl font-bold mt-2">Login / Sign up</h1>
+    <p class="text-sm text-forest/60">We'll text you a one-time code to verify your number.</p>
   </div>
-</section>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <div>
+      <label class="block text-sm font-medium mb-1">Phone Number</label>
+      {{ form.phone_number }}
+      {% if form.phone_number.errors %}<p class="text-clayred text-xs mt-1">{{ form.phone_number.errors.0 }}</p>{% endif %}
+    </div>
+    <button class="w-full bg-forest hover:bg-forest-light text-sand font-semibold py-3 rounded-full transition">Send Code</button>
+  </form>
+</div>
 {% endblock %}

@@ -1,18 +1,14 @@
 {% extends 'base.html' %}
+{% block title %}{{ category.name }} — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="filmstrip"></div>
-<section class="py-5">
-  <div class="container">
-    <div class="section-eyebrow">{{ category.name }}</div>
-    <h1 class="section-title font-display">{{ category.name }} Packages</h1>
-    {% if category.description %}<p class="text-muted mb-4" style="max-width:700px">{{ category.description }}</p>{% endif %}
-    <div class="row g-4">
-      {% for package in packages %}
-      <div class="col-md-6 col-lg-4">{% include 'catalog/_package_card.html' %}</div>
-      {% empty %}
-      <p class="text-muted">No packages in this category yet.</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<p class="uppercase tracking-widest text-gold text-xs font-semibold mb-2">{{ category.name }}</p>
+<h1 class="font-display text-2xl font-bold mb-2">{{ category.name }} Packages</h1>
+{% if category.description %}<p class="text-forest/60 mb-6 max-w-2xl">{{ category.description }}</p>{% endif %}
+<div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+  {% for package in packages %}
+    {% include 'catalog/_package_card.html' %}
+  {% empty %}
+  <p class="text-forest/60 text-sm col-span-3">No packages in this category yet.</p>
+  {% endfor %}
+</div>
 {% endblock %}

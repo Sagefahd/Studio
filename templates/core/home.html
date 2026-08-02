@@ -1,92 +1,82 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
+{% block title %}{{ SITE_NAME }} — Photoshoots, Design, Video &amp; More{% endblock %}
+
 {% block content %}
-<div class="filmstrip"></div>
-<section class="hero">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-7">
-        <div class="eyebrow mb-3">Photography &middot; Design &middot; Video &middot; Drone &middot; 360&deg;</div>
-        <h1 class="mb-3">We capture your <span class="accent">story</span>, frame by frame.</h1>
-        <p class="lead mb-4">From studio portraits to aerial drone shoots and immersive 360&deg; tours — pick a package, book your date, and pay just half upfront to secure it.</p>
-        <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'catalog:package_list' %}" class="btn btn-accent btn-lg px-4">Browse Packages</a>
-          <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-whatsapp me-1"></i> Ask us anything</a>
-        </div>
-      </div>
+<section class="hero-texture bg-forest text-sand rounded-3xl px-8 py-16 md:py-20 mb-12 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-forest-dark/90 via-forest/80 to-forest-dark/95"></div>
+  <div class="relative z-10 max-w-xl">
+    <p class="uppercase tracking-widest text-gold text-xs font-semibold mb-3">Photography &middot; Design &middot; Video &middot; Drone &middot; 360&deg;</p>
+    <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-4">We capture your <span class="text-gold italic">story</span>, frame by frame.</h1>
+    <p class="text-sand/80 mb-6">From studio portraits to aerial drone shoots and immersive 360&deg; tours — pick a package, book your date, and pay just half upfront to secure it.</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="{% url 'catalog:package_list' %}" class="inline-block bg-gold hover:bg-gold-light text-forest font-semibold px-6 py-3 rounded-full transition">Browse Packages</a>
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="inline-flex items-center gap-2 border border-sand/30 hover:border-gold hover:text-gold text-sand font-semibold px-6 py-3 rounded-full transition"><i class="bi bi-whatsapp"></i> Ask us anything</a>
     </div>
   </div>
 </section>
-<div class="filmstrip"></div>
 
 {% if announcements %}
-<section class="container py-5">
-  <div class="section-eyebrow">What's happening</div>
-  <h2 class="section-title font-display">Announcements &amp; Upcoming Events</h2>
-  <div class="row g-3">
+<section class="mb-12">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="font-display text-2xl font-bold">Announcements &amp; Upcoming Events</h2>
+    <a href="{% url 'announcements:list' %}" class="text-xs text-gold hover:underline">View all &rarr;</a>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
     {% for a in announcements %}
-    <div class="col-md-4">
-      <div class="card announcement-card h-100 p-3">
-        {% if a.is_upcoming %}<span class="badge bg-warning text-dark mb-2">Upcoming Event</span>{% endif %}
-        <h5 class="font-display">{{ a.title }}</h5>
-        <p class="text-muted small mb-2">{{ a.body|truncatewords:20 }}</p>
-        <a href="{% url 'announcements:detail' a.pk %}" class="small fw-semibold">Read more &rarr;</a>
-      </div>
-    </div>
+    <a href="{% url 'announcements:detail' a.pk %}" class="block bg-white rounded-2xl border border-forest/10 border-l-4 border-l-gold p-5 hover:shadow-lg transition">
+      {% if a.is_upcoming %}<span class="inline-block bg-gold/10 text-gold text-xs font-bold px-2 py-1 rounded-full mb-2">Upcoming Event</span>{% endif %}
+      <h3 class="font-display font-bold mb-1">{{ a.title }}</h3>
+      <p class="text-sm text-forest/60 mb-2">{{ a.body|truncatewords:20 }}</p>
+      <span class="text-xs text-gold font-semibold">Read more &rarr;</span>
+    </a>
     {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="container py-4">
-  <div class="section-eyebrow">Our services</div>
-  <h2 class="section-title font-display">What we do</h2>
-  <div class="row g-4">
+<section class="mb-12">
+  <h2 class="font-display text-2xl font-bold mb-4">What we do</h2>
+  <div class="flex gap-3 overflow-x-auto pb-2">
     {% for cat in categories %}
-    <div class="col-6 col-md-4 col-lg-2">
-      <a href="{{ cat.get_absolute_url }}" class="text-decoration-none">
-        <div class="card service-tile text-center h-100 p-4">
-          <i class="bi {{ cat.icon|default:'bi-camera' }} display-6 mb-2" style="color:var(--rust)"></i>
-          <div class="fw-semibold" style="color:var(--ink)">{{ cat.name }}</div>
-        </div>
-      </a>
-    </div>
+    <a href="{{ cat.get_absolute_url }}"
+       class="shrink-0 bg-white border border-forest/10 rounded-xl px-5 py-4 text-sm font-medium hover:border-gold hover:text-gold transition flex flex-col items-center gap-2 min-w-[110px]">
+      <i class="bi {{ cat.icon|default:'bi-camera' }} text-2xl text-clayred"></i>
+      {{ cat.name }}
+    </a>
+    {% empty %}
+    <p class="text-forest/60 text-sm">No categories yet — add some from the dashboard.</p>
     {% endfor %}
   </div>
 </section>
 
 {% if featured_packages %}
-<section class="container py-5">
-  <div class="section-eyebrow">Popular choices</div>
-  <h2 class="section-title font-display">Featured Packages</h2>
-  <div class="row g-4">
+<section class="mb-12">
+  <h2 class="font-display text-2xl font-bold mb-4">Featured Packages</h2>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
     {% for pkg in featured_packages %}
-    <div class="col-md-6 col-lg-4">
       {% include 'catalog/_package_card.html' with package=pkg %}
-    </div>
     {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="py-5" style="background:var(--paper)">
-  <div class="container">
-    <div class="row g-4 text-center">
-      <div class="col-md-4">
-        <i class="bi bi-1-circle display-5" style="color:var(--gold)"></i>
-        <h5 class="font-display mt-3">Choose your package(s)</h5>
-        <p class="text-muted small">Mix and match photoshoots, design, video, drone or 360&deg; packages.</p>
-      </div>
-      <div class="col-md-4">
-        <i class="bi bi-2-circle display-5" style="color:var(--gold)"></i>
-        <h5 class="font-display mt-3">Pay 50% to book</h5>
-        <p class="text-muted small">Secure your date with a deposit via MTN MoMo — settle the rest after your service.</p>
-      </div>
-      <div class="col-md-4">
-        <i class="bi bi-3-circle display-5" style="color:var(--gold)"></i>
-        <h5 class="font-display mt-3">We deliver</h5>
-        <p class="text-muted small">Our team handles your shoot or project, then you settle the balance.</p>
-      </div>
+<section class="bg-white rounded-3xl border border-forest/10 py-12 px-8">
+  <div class="grid md:grid-cols-3 gap-8 text-center">
+    <div>
+      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">1</div>
+      <h3 class="font-display font-bold mb-2">Choose your package(s)</h3>
+      <p class="text-sm text-forest/60">Mix and match photoshoots, design, video, drone or 360&deg; packages.</p>
+    </div>
+    <div>
+      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">2</div>
+      <h3 class="font-display font-bold mb-2">Pay 50% to book</h3>
+      <p class="text-sm text-forest/60">Secure your date with a deposit via MTN MoMo — settle the rest after your service.</p>
+    </div>
+    <div>
+      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">3</div>
+      <h3 class="font-display font-bold mb-2">We deliver</h3>
+      <p class="text-sm text-forest/60">Our team handles your shoot or project, then you settle the balance.</p>
     </div>
   </div>
 </section>

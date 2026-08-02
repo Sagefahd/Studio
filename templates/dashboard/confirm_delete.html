@@ -1,12 +1,13 @@
 {% extends 'dashboard/_base.html' %}
+{% block title %}Delete — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<div class="card p-4" style="max-width:500px">
-  <h5 class="font-display mb-3">Delete "{{ object }}"?</h5>
-  <p class="text-muted small">This action cannot be undone.</p>
-  <form method="post">
+<div class="bg-white rounded-2xl border border-forest/10 p-6 max-w-md">
+  <h1 class="font-display text-xl font-bold mb-2">Delete "{{ object }}"?</h1>
+  <p class="text-sm text-forest/60 mb-6">This action cannot be undone.</p>
+  <form method="post" class="flex gap-3">
     {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Yes, delete</button>
-    <a href="javascript:history.back()" class="btn btn-outline-brand">Cancel</a>
+    <button type="submit" class="bg-clayred hover:bg-clayred/90 text-white font-semibold px-5 py-2.5 rounded-full transition">Yes, delete</button>
+    <a href="javascript:history.back()" class="border border-forest/20 hover:border-gold hover:text-gold font-semibold px-5 py-2.5 rounded-full transition">Cancel</a>
   </form>
 </div>
 {% endblock %}

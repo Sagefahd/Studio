@@ -1,49 +1,45 @@
 {% extends 'base.html' %}
+{% block title %}Your Selection — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="filmstrip"></div>
-<section class="py-5">
-  <div class="container">
-    <h1 class="section-title font-display">Your Selection</h1>
-    {% if cart.is_empty %}
-      <p class="text-muted">You haven't selected any packages yet.</p>
-      <a href="{% url 'catalog:package_list' %}" class="btn btn-brand">Browse Packages</a>
-    {% else %}
-      <div class="table-responsive">
-        <table class="table align-middle bg-white">
-          <thead><tr><th>Package</th><th>Category</th><th>Unit Price</th><th style="width:140px">Quantity</th><th>Subtotal</th><th></th></tr></thead>
-          <tbody>
-            {% for item in cart %}
-            <tr>
-              <td>{{ item.package.name }}</td>
-              <td>{{ item.package.category.name }}</td>
-              <td>GHS {{ item.package.price }}</td>
-              <td>
-                <form action="{% url 'orders:cart_update' item.package.id %}" method="post" class="d-flex gap-1">
-                  {% csrf_token %}
-                  <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control form-control-sm">
-                  <button class="btn btn-sm btn-outline-brand">Update</button>
-                </form>
-              </td>
-              <td>GHS {{ item.subtotal }}</td>
-              <td>
-                <form action="{% url 'orders:cart_remove' item.package.id %}" method="post">
-                  {% csrf_token %}
-                  <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
-                </form>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-      <div class="d-flex justify-content-between align-items-center border-top pt-4">
-        <div>
-          <div class="text-muted small">Total</div>
-          <div class="price-tag">GHS {{ cart.total }}</div>
-        </div>
-        <a href="{% url 'orders:checkout' %}" class="btn btn-brand btn-lg">Proceed to Checkout</a>
-      </div>
-    {% endif %}
+<h1 class="font-display text-2xl font-bold mb-6">Your Selection</h1>
+
+{% if cart.is_empty %}
+<div class="text-center py-16">
+  <p class="text-forest/60 mb-4">You haven't selected any packages yet.</p>
+  <a href="{% url 'catalog:package_list' %}" class="text-gold font-semibold hover:underline">Browse Packages &rarr;</a>
+</div>
+{% else %}
+<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+  {% for item in cart %}
+  <div class="flex items-center gap-4 p-4 flex-wrap">
+    <div class="flex-1 min-w-[160px]">
+      <p class="font-medium text-sm">{{ item.package.name }}</p>
+      <p class="text-xs text-forest/50">{{ item.package.category.name }} &middot; GHS {{ item.package.price }} each</p>
+    </div>
+    <form action="{% url 'orders:cart_update' item.package.id %}" method="post" class="flex items-center gap-2">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="w-16 border border-forest/20 rounded-lg px-2 py-1 text-sm">
+      <button class="text-xs text-gold font-medium hover:underline">Update</button>
+    </form>
+    <p class="font-semibold w-28 text-right">GHS {{ item.subtotal }}</p>
+    <form action="{% url 'orders:cart_remove' item.package.id %}" method="post">
+      {% csrf_token %}
+      <button class="text-clayred text-xs hover:underline">Remove</button>
+    </form>
   </div>
-</section>
+  {% endfor %}
+</div>
+
+<div class="flex justify-end mt-6">
+  <div class="w-full md:w-80 bg-white rounded-2xl border border-forest/10 p-6">
+    <div class="flex justify-between mb-4">
+      <span class="text-forest/60">Total</span>
+      <span class="font-display font-bold text-xl">GHS {{ cart.total }}</span>
+    </div>
+    <a href="{% url 'orders:checkout' %}" class="block text-center bg-forest hover:bg-forest-light text-sand font-semibold py-3 rounded-full transition">
+      Proceed to Checkout
+    </a>
+  </div>
+</div>
+{% endif %}
 {% endblock %}

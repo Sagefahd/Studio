@@ -1,61 +1,58 @@
 {% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="filmstrip"></div>
-<section class="py-5">
-  <div class="container">
-    <h1 class="section-title font-display">Order #{{ order.id }}</h1>
-    <span class="badge bg-secondary mb-3">{{ order.get_status_display }}</span>
+<div class="flex items-center gap-3 mb-6">
+  <h1 class="font-display text-2xl font-bold">Order #{{ order.id }}</h1>
+  <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+</div>
 
-    <div class="row g-4">
-      <div class="col-lg-7">
-        <div class="card p-4 mb-4">
-          <h6 class="fw-semibold mb-3">Items</h6>
-          {% for item in order.items.all %}
-          <div class="d-flex justify-content-between small mb-2">
-            <span>{{ item.quantity }} &times; {{ item.package_name }}</span>
-            <span>GHS {{ item.subtotal }}</span>
-          </div>
-          {% endfor %}
-          <hr>
-          <div class="d-flex justify-content-between fw-semibold"><span>Total</span><span>GHS {{ order.total_amount }}</span></div>
+<div class="grid md:grid-cols-3 gap-8">
+  <div class="md:col-span-2 space-y-6">
+    <div class="bg-white rounded-2xl border border-forest/10">
+      <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Items</h2></div>
+      <div class="divide-y divide-forest/10">
+        {% for item in order.items.all %}
+        <div class="flex justify-between p-4 text-sm">
+          <span>{{ item.quantity }} &times; {{ item.package_name }}</span>
+          <span class="font-semibold">GHS {{ item.subtotal }}</span>
         </div>
-
-        <div class="card p-4">
-          <h6 class="fw-semibold mb-3">Booking Details</h6>
-          <p class="small mb-1"><strong>Contact:</strong> {{ order.contact_phone }}</p>
-          <p class="small mb-1"><strong>Location:</strong> {{ order.location }}</p>
-          {% if order.preferred_date %}<p class="small mb-1"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
-          {% if order.notes %}<p class="small mb-0"><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
-        </div>
+        {% endfor %}
       </div>
-
-      <div class="col-lg-5">
-        <div class="card p-4">
-          <h6 class="fw-semibold mb-3">Payment</h6>
-          <div class="d-flex justify-content-between small mb-2">
-            <span>Deposit (50%)</span>
-            <span>{% if order.deposit_paid %}<span class="text-success"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.deposit_amount }}{% endif %}</span>
-          </div>
-          {% if not order.deposit_paid %}
-          <a href="{% url 'payments:pay_deposit' order.id %}" class="btn btn-momo w-100 mb-3">Pay Deposit</a>
-          {% endif %}
-
-          <div class="d-flex justify-content-between small mb-2">
-            <span>Balance</span>
-            <span>
-              {% if order.balance_paid %}<span class="text-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
-              {% else %}GHS {{ order.balance_amount }}{% endif %}
-            </span>
-          </div>
-          {% if order.deposit_paid and not order.balance_paid %}
-          <a href="{% url 'payments:pay_balance' order.id %}" class="btn btn-momo w-100">Pay Balance</a>
-          {% endif %}
-
-          <hr>
-          <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hi%2C%20I%20have%20a%20question%20about%20order%20%23{{ order.id }}" target="_blank" class="btn btn-success w-100"><i class="bi bi-whatsapp me-1"></i> Ask about this order</a>
-        </div>
+      <div class="flex justify-between font-bold p-4 border-t border-forest/10">
+        <span>Total</span><span>GHS {{ order.total_amount }}</span>
       </div>
     </div>
+
+    <div class="bg-white rounded-2xl border border-forest/10 p-6">
+      <h2 class="font-semibold mb-3">Booking Details</h2>
+      <p class="text-sm mb-1"><strong>Contact:</strong> {{ order.contact_phone }}</p>
+      <p class="text-sm mb-1"><strong>Location:</strong> {{ order.location }}</p>
+      {% if order.preferred_date %}<p class="text-sm mb-1"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
+      {% if order.notes %}<p class="text-sm"><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
+    </div>
   </div>
-</section>
+
+  <div class="bg-white rounded-2xl border border-forest/10 p-6 h-fit">
+    <h2 class="font-semibold mb-4">Payment</h2>
+    <div class="flex justify-between text-sm mb-2">
+      <span>Deposit (50%)</span>
+      <span>{% if order.deposit_paid %}<span class="text-forest-light font-semibold"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.deposit_amount }}{% endif %}</span>
+    </div>
+    {% if not order.deposit_paid %}
+    <a href="{% url 'payments:pay_deposit' order.id %}" class="block text-center bg-clayred hover:bg-clayred/90 text-white font-semibold py-3 rounded-full transition mb-4">Pay Deposit</a>
+    {% endif %}
+
+    <div class="flex justify-between text-sm mb-2">
+      <span>Balance</span>
+      <span>{% if order.balance_paid %}<span class="text-forest-light font-semibold"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.balance_amount }}{% endif %}</span>
+    </div>
+    {% if order.deposit_paid and not order.balance_paid %}
+    <a href="{% url 'payments:pay_balance' order.id %}" class="block text-center bg-clayred hover:bg-clayred/90 text-white font-semibold py-3 rounded-full transition">Pay Balance</a>
+    {% endif %}
+
+    <div class="border-t border-forest/10 mt-6 pt-4">
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hi%2C%20I%20have%20a%20question%20about%20order%20%23{{ order.id }}" target="_blank" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3 rounded-full transition"><i class="bi bi-whatsapp"></i> Ask about this order</a>
+    </div>
+  </div>
+</div>
 {% endblock %}

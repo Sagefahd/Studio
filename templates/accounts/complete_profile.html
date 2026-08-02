@@ -1,25 +1,22 @@
 {% extends 'base.html' %}
+{% block title %}Complete Your Profile — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="py-5">
-  <div class="container">
-    <div class="auth-card">
-      <div class="text-center mb-4">
-        <i class="bi bi-person-badge display-5" style="color:var(--gold)"></i>
-        <h3 class="font-display mt-2">Complete Your Profile</h3>
-        <p class="text-muted small">We need these details before you can place an order.</p>
-      </div>
-      <form method="post">
-        {% csrf_token %}
-        {% for field in form %}
-        <div class="mb-3">
-          <label class="form-label small fw-semibold">{{ field.label }}</label>
-          {{ field }}
-          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
-        </div>
-        {% endfor %}
-        <button type="submit" class="btn btn-brand w-100 mt-2">Save &amp; Continue</button>
-      </form>
-    </div>
+<div class="max-w-md mx-auto bg-white rounded-2xl border border-forest/10 p-8 mt-8">
+  <div class="text-center mb-6">
+    <i class="bi bi-person-badge text-4xl text-gold"></i>
+    <h1 class="font-display text-2xl font-bold mt-2">Complete Your Profile</h1>
+    <p class="text-sm text-forest/60">We need these details before you can place an order.</p>
   </div>
-</section>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    {% for field in form %}
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<p class="text-clayred text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="w-full bg-forest hover:bg-forest-light text-sand font-semibold py-3 rounded-full transition">Save &amp; Continue</button>
+  </form>
+</div>
 {% endblock %}

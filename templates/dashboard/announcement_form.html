@@ -1,17 +1,18 @@
 {% extends 'dashboard/_base.html' %}
+{% block title %}{% if instance %}Edit{% else %}New{% endif %} Announcement — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h2 class="font-display mb-4">{% if instance %}Edit{% else %}New{% endif %} Announcement</h2>
-<div class="card p-4" style="max-width:650px">
-  <form method="post" enctype="multipart/form-data">
+<h1 class="font-display text-2xl font-bold mb-6">{% if instance %}Edit{% else %}New{% endif %} Announcement</h1>
+<div class="bg-white rounded-2xl border border-forest/10 p-6 max-w-xl">
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
     {% csrf_token %}
     {% for field in form %}
-    <div class="mb-3">
-      <label class="form-label small fw-semibold">{{ field.label }}</label>
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
       {{ field }}
-      {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>{% endif %}
+      {% if field.errors %}<p class="text-clayred text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
     </div>
     {% endfor %}
-    <button type="submit" class="btn btn-brand">Save Announcement</button>
+    <button type="submit" class="bg-forest hover:bg-forest-light text-sand font-semibold px-6 py-2.5 rounded-full transition">Save Announcement</button>
   </form>
 </div>
 {% endblock %}

@@ -1,12 +1,11 @@
 {% extends 'base.html' %}
+{% block title %}{{ announcement.title }} — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="py-5">
-  <div class="container" style="max-width:760px">
-    {% if announcement.is_upcoming %}<span class="badge bg-warning text-dark mb-2">Upcoming Event &middot; {{ announcement.event_date|date:"d M Y, H:i" }}</span>{% endif %}
-    <h1 class="font-display mb-3">{{ announcement.title }}</h1>
-    {% if announcement.image %}<img src="{{ announcement.image.url }}" class="img-fluid rounded mb-4" alt="{{ announcement.title }}">{% endif %}
-    <p style="white-space:pre-line">{{ announcement.body }}</p>
-    <a href="{% url 'announcements:list' %}" class="btn btn-outline-brand mt-3">&larr; Back to Announcements</a>
-  </div>
-</section>
+<div class="max-w-2xl">
+  {% if announcement.is_upcoming %}<span class="inline-block bg-gold/10 text-gold text-xs font-bold px-2 py-1 rounded-full mb-3">Upcoming Event &middot; {{ announcement.event_date|date:"d M Y, H:i" }}</span>{% endif %}
+  <h1 class="font-display text-3xl font-bold mb-4">{{ announcement.title }}</h1>
+  {% if announcement.image %}<img src="{{ announcement.image.url }}" class="w-full rounded-2xl mb-6" alt="{{ announcement.title }}">{% endif %}
+  <p class="text-forest/80 leading-relaxed whitespace-pre-line">{{ announcement.body }}</p>
+  <a href="{% url 'announcements:list' %}" class="inline-block mt-6 text-gold font-semibold hover:underline">&larr; Back to Announcements</a>
+</div>
 {% endblock %}

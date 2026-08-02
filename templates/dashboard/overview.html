@@ -1,96 +1,91 @@
 {% extends 'dashboard/_base.html' %}
+{% block title %}Dashboard — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h2 class="font-display mb-4">Business Overview</h2>
+<h1 class="font-display text-2xl font-bold mb-6">Business Overview</h1>
 
-<div class="row g-3 mb-4">
-  <div class="col-md-3"><div class="stat-card"><div class="stat-value">{{ total_orders }}</div><div class="stat-label">Total Orders</div></div></div>
-  <div class="col-md-3"><div class="stat-card"><div class="stat-value">GHS {{ total_revenue }}</div><div class="stat-label">Revenue Collected</div></div></div>
-  <div class="col-md-3"><div class="stat-card"><div class="stat-value">{{ pending_deposits }}</div><div class="stat-label">Pending Deposits</div></div></div>
-  <div class="col-md-3"><div class="stat-card"><div class="stat-value">GHS {{ outstanding_balances }}</div><div class="stat-label">Outstanding Balances</div></div></div>
-</div>
-
-<div class="row g-4 mb-4">
-  <div class="col-lg-7">
-    <div class="card p-4">
-      <h6 class="fw-semibold mb-3">Monthly Revenue</h6>
-      <canvas id="revenueChart" height="120"></canvas>
-    </div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="bg-white rounded-2xl border border-forest/10 p-5">
+    <p class="text-xs text-forest/50 mb-1">Total Orders</p>
+    <p class="font-display text-2xl font-bold">{{ total_orders }}</p>
   </div>
-  <div class="col-lg-5">
-    <div class="card p-4">
-      <h6 class="fw-semibold mb-3">Orders by Status</h6>
-      <canvas id="statusChart" height="160"></canvas>
-    </div>
+  <div class="bg-white rounded-2xl border border-forest/10 p-5">
+    <p class="text-xs text-forest/50 mb-1">Revenue Collected</p>
+    <p class="font-display text-2xl font-bold">GHS {{ total_revenue }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-forest/10 p-5">
+    <p class="text-xs text-forest/50 mb-1">Pending Deposits</p>
+    <p class="font-display text-2xl font-bold text-gold">{{ pending_deposits }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-forest/10 p-5">
+    <p class="text-xs text-forest/50 mb-1">Outstanding Balances</p>
+    <p class="font-display text-2xl font-bold {% if outstanding_balances > 0 %}text-clayred{% endif %}">GHS {{ outstanding_balances }}</p>
   </div>
 </div>
 
-<div class="row g-4 mb-4">
-  <div class="col-lg-7">
-    <div class="card p-4">
-      <h6 class="fw-semibold mb-3">Revenue by Service Category</h6>
-      <canvas id="categoryChart" height="120"></canvas>
-    </div>
+<div class="grid lg:grid-cols-5 gap-5 mb-8">
+  <div class="lg:col-span-3 bg-white rounded-2xl border border-forest/10 p-6">
+    <h2 class="font-semibold mb-4">Monthly Revenue</h2>
+    <canvas id="revenueChart" height="120"></canvas>
   </div>
-  <div class="col-lg-5">
-    <div class="card p-4">
-      <h6 class="fw-semibold mb-3">Top Packages</h6>
-      <ul class="list-group list-group-flush">
-        {% for p in top_packages %}
-        <li class="list-group-item d-flex justify-content-between px-0">
-          <span>{{ p.items__package__name }}</span>
-          <span class="badge bg-secondary">{{ p.count }}</span>
-        </li>
-        {% empty %}
-        <li class="list-group-item px-0 text-muted">No orders yet.</li>
-        {% endfor %}
-      </ul>
-    </div>
+  <div class="lg:col-span-2 bg-white rounded-2xl border border-forest/10 p-6">
+    <h2 class="font-semibold mb-4">Orders by Status</h2>
+    <canvas id="statusChart" height="160"></canvas>
   </div>
 </div>
 
-<div class="row g-4">
-  <div class="col-lg-7">
-    <div class="card p-4">
-      <h6 class="fw-semibold mb-3">Recent Orders</h6>
-      <div class="table-responsive">
-        <table class="table table-sm align-middle">
-          <thead><tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
-          <tbody>
-            {% for order in recent_orders %}
-            <tr>
-              <td><a href="{% url 'dashboard:order_detail' order.id %}">#{{ order.id }}</a></td>
-              <td>{{ order.user.display_name }}</td>
-              <td>GHS {{ order.total_amount }}</td>
-              <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+<div class="grid lg:grid-cols-5 gap-5 mb-8">
+  <div class="lg:col-span-3 bg-white rounded-2xl border border-forest/10 p-6">
+    <h2 class="font-semibold mb-4">Revenue by Service Category</h2>
+    <canvas id="categoryChart" height="120"></canvas>
+  </div>
+  <div class="lg:col-span-2 bg-white rounded-2xl border border-forest/10">
+    <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Top Packages</h2></div>
+    <div class="divide-y divide-forest/10">
+      {% for p in top_packages %}
+      <div class="flex items-center justify-between p-4 text-sm">
+        <span>{{ p.items__package__name }}</span>
+        <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ p.count }}</span>
       </div>
+      {% empty %}
+      <p class="p-5 text-sm text-forest/50">No orders yet.</p>
+      {% endfor %}
     </div>
   </div>
-  <div class="col-lg-5">
-    <div class="card p-4">
-      <h6 class="fw-semibold mb-3">Recent Payments</h6>
-      <div class="table-responsive">
-        <table class="table table-sm align-middle">
-          <thead><tr><th>Order</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
-          <tbody>
-            {% for p in recent_payments %}
-            <tr>
-              <td><a href="{% url 'dashboard:order_detail' p.order.id %}">#{{ p.order.id }}</a></td>
-              <td>{{ p.get_payment_type_display }}</td>
-              <td>GHS {{ p.amount }}</td>
-              <td>
-                {% if p.status == 'successful' %}<span class="badge bg-success">Paid</span>
-                {% elif p.status == 'failed' %}<span class="badge bg-danger">Failed</span>
-                {% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+</div>
+
+<div class="grid lg:grid-cols-5 gap-5">
+  <div class="lg:col-span-3 bg-white rounded-2xl border border-forest/10">
+    <div class="flex items-center justify-between p-5 border-b border-forest/10">
+      <h2 class="font-semibold">Recent Orders</h2>
+      <a href="{% url 'dashboard:order_list' %}" class="text-xs text-gold hover:underline">View all &rarr;</a>
+    </div>
+    <div class="divide-y divide-forest/10">
+      {% for order in recent_orders %}
+      <a href="{% url 'dashboard:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-forest/5 transition text-sm flex-wrap gap-2">
+        <span class="font-medium">#{{ order.id }}</span>
+        <span class="text-forest/50">{{ order.user.display_name }}</span>
+        <span class="font-semibold">GHS {{ order.total_amount }}</span>
+        <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+      </a>
+      {% empty %}
+      <p class="p-5 text-sm text-forest/50">No orders yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="lg:col-span-2 bg-white rounded-2xl border border-forest/10">
+    <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Recent Payments</h2></div>
+    <div class="divide-y divide-forest/10">
+      {% for p in recent_payments %}
+      <div class="flex items-center justify-between p-4 text-sm flex-wrap gap-2">
+        <span>#{{ p.order.id }} &middot; {{ p.get_payment_type_display }}</span>
+        <span class="font-semibold">GHS {{ p.amount }}</span>
+        {% if p.status == 'successful' %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-forest-light/10 text-forest-light">Paid</span>
+        {% elif p.status == 'failed' %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-clayred/10 text-clayred">Failed</span>
+        {% else %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">Pending</span>{% endif %}
       </div>
+      {% empty %}
+      <p class="p-5 text-sm text-forest/50">No payments yet.</p>
+      {% endfor %}
     </div>
   </div>
 </div>
@@ -103,7 +98,7 @@ new Chart(document.getElementById('revenueChart'), {
   type: 'line',
   data: {
     labels: {{ month_labels_json|safe }},
-    datasets: [{ label: 'Revenue (GHS)', data: {{ month_totals_json|safe }}, borderColor: '#b5482a', backgroundColor: 'rgba(181,72,42,.12)', fill: true, tension: .3 }]
+    datasets: [{ label: 'Revenue (GHS)', data: {{ month_totals_json|safe }}, borderColor: '#B5482A', backgroundColor: 'rgba(181,72,42,.12)', fill: true, tension: .3 }]
   },
   options: { plugins: { legend: { display: false } } }
 });
@@ -111,14 +106,14 @@ new Chart(document.getElementById('statusChart'), {
   type: 'doughnut',
   data: {
     labels: {{ status_labels_json|safe }},
-    datasets: [{ data: {{ status_counts_json|safe }}, backgroundColor: ['#c9a24b','#b5482a','#1a1714','#8a8074','#e4c983','#943a22'] }]
+    datasets: [{ data: {{ status_counts_json|safe }}, backgroundColor: ['#C9A24B','#B5482A','#1E2A22','#8a8074','#E4C983','#2E4234'] }]
   }
 });
 new Chart(document.getElementById('categoryChart'), {
   type: 'bar',
   data: {
     labels: {{ category_labels_json|safe }},
-    datasets: [{ label: 'Revenue (GHS)', data: {{ category_totals_json|safe }}, backgroundColor: '#c9a24b' }]
+    datasets: [{ label: 'Revenue (GHS)', data: {{ category_totals_json|safe }}, backgroundColor: '#C9A24B' }]
   },
   options: { plugins: { legend: { display: false } } }
 });

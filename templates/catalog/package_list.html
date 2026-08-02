@@ -1,25 +1,37 @@
 {% extends 'base.html' %}
+{% block title %}Packages — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="filmstrip"></div>
-<section class="py-5">
-  <div class="container">
-    <div class="section-eyebrow">Book a service</div>
-    <h1 class="section-title font-display">Our Packages</h1>
-
-    <div class="d-flex flex-wrap gap-2 mb-4">
-      <a href="{% url 'catalog:package_list' %}" class="category-pill {% if not selected_category %}active{% endif %}">All</a>
+<div class="flex flex-col md:flex-row gap-8">
+  <aside class="md:w-56 shrink-0">
+    <h2 class="font-display font-bold text-lg mb-3">Categories</h2>
+    <ul class="space-y-1 text-sm">
+      <li>
+        <a href="{% url 'catalog:package_list' %}" class="block px-3 py-2 rounded-lg {% if not selected_category %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">
+          All packages
+        </a>
+      </li>
       {% for cat in categories %}
-      <a href="?category={{ cat.slug }}" class="category-pill {% if selected_category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+      <li>
+        <a href="?category={{ cat.slug }}" class="block px-3 py-2 rounded-lg {% if selected_category == cat.slug %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">
+          {{ cat.name }}
+        </a>
+      </li>
       {% endfor %}
-    </div>
+    </ul>
+  </aside>
 
-    <div class="row g-4">
+  <div class="flex-1">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="font-display text-2xl font-bold">Our Packages</h1>
+      <span class="text-sm text-forest/50">{{ packages|length }} package{{ packages|length|pluralize }}</span>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
       {% for package in packages %}
-      <div class="col-md-6 col-lg-4">{% include 'catalog/_package_card.html' %}</div>
+        {% include 'catalog/_package_card.html' %}
       {% empty %}
-      <p class="text-muted">No packages available in this category yet.</p>
+      <p class="text-forest/60 text-sm col-span-3">No packages available in this category yet.</p>
       {% endfor %}
     </div>
   </div>
-</section>
+</div>
 {% endblock %}

@@ -4,6 +4,8 @@ from django import forms
 
 from .models import User
 
+INPUT = "w-full border border-forest/20 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold"
+
 
 def clean_gh_phone(value):
     digits = re.sub(r'\D', '', value or '')
@@ -17,7 +19,7 @@ def clean_gh_phone(value):
 class PhoneForm(forms.Form):
     phone_number = forms.CharField(
         max_length=15,
-        widget=forms.TextInput(attrs={'placeholder': '0244123456', 'class': 'form-control', 'inputmode': 'tel'})
+        widget=forms.TextInput(attrs={'placeholder': '0244123456', 'class': INPUT, 'inputmode': 'tel'})
     )
 
     def clean_phone_number(self):
@@ -27,7 +29,10 @@ class PhoneForm(forms.Form):
 class OTPVerifyForm(forms.Form):
     code = forms.CharField(
         max_length=8,
-        widget=forms.TextInput(attrs={'placeholder': 'Enter OTP', 'class': 'form-control', 'inputmode': 'numeric', 'autocomplete': 'one-time-code'})
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Enter OTP', 'class': INPUT + ' text-center tracking-[0.5em] text-lg',
+            'inputmode': 'numeric', 'autocomplete': 'one-time-code'
+        })
     )
 
 
@@ -36,8 +41,8 @@ class ProfileCompletionForm(forms.ModelForm):
         model = User
         fields = ['full_name', 'email', 'location', 'alternate_phone']
         widgets = {
-            'full_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Full name'}),
-            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Email (optional)'}),
-            'location': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. East Legon, Accra'}),
-            'alternate_phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Alternate number (optional)'}),
+            'full_name': forms.TextInput(attrs={'class': INPUT, 'placeholder': 'Full name'}),
+            'email': forms.EmailInput(attrs={'class': INPUT, 'placeholder': 'Email (optional)'}),
+            'location': forms.TextInput(attrs={'class': INPUT, 'placeholder': 'e.g. East Legon, Accra'}),
+            'alternate_phone': forms.TextInput(attrs={'class': INPUT, 'placeholder': 'Alternate number (optional)'}),
         }

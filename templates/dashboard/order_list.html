@@ -1,35 +1,25 @@
 {% extends 'dashboard/_base.html' %}
+{% block title %}Orders — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h2 class="font-display mb-0">Orders &amp; Payments</h2>
-</div>
-<div class="d-flex flex-wrap gap-2 mb-3">
-  <a href="{% url 'dashboard:order_list' %}" class="category-pill {% if not status_filter %}active{% endif %}">All</a>
+<h1 class="font-display text-2xl font-bold mb-4">Orders &amp; Payments</h1>
+<div class="flex flex-wrap gap-2 mb-5">
+  <a href="{% url 'dashboard:order_list' %}" class="px-4 py-1.5 rounded-full text-sm font-medium {% if not status_filter %}bg-forest text-sand{% else %}border border-forest/20 hover:border-gold hover:text-gold{% endif %}">All</a>
   {% for value, label in statuses %}
-  <a href="?status={{ value }}" class="category-pill {% if status_filter == value %}active{% endif %}">{{ label }}</a>
+  <a href="?status={{ value }}" class="px-4 py-1.5 rounded-full text-sm font-medium {% if status_filter == value %}bg-forest text-sand{% else %}border border-forest/20 hover:border-gold hover:text-gold{% endif %}">{{ label }}</a>
   {% endfor %}
 </div>
-<div class="card p-3">
-  <div class="table-responsive">
-    <table class="table align-middle">
-      <thead><tr><th>#</th><th>Customer</th><th>Phone</th><th>Total</th><th>Deposit</th><th>Balance</th><th>Status</th><th></th></tr></thead>
-      <tbody>
-        {% for order in orders %}
-        <tr>
-          <td>#{{ order.id }}</td>
-          <td>{{ order.user.display_name }}</td>
-          <td>{{ order.contact_phone }}</td>
-          <td>GHS {{ order.total_amount }}</td>
-          <td>{% if order.deposit_paid %}<span class="text-success">Paid</span>{% else %}<span class="text-danger">Pending</span>{% endif %}</td>
-          <td>{% if order.balance_paid %}<span class="text-success">Paid</span>{% else %}<span class="text-muted">Pending</span>{% endif %}</td>
-          <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
-          <td><a href="{% url 'dashboard:order_detail' order.id %}" class="btn btn-sm btn-outline-brand">Manage</a></td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="8" class="text-muted text-center py-4">No orders found.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+  {% for order in orders %}
+  <a href="{% url 'dashboard:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-forest/5 transition text-sm flex-wrap gap-2">
+    <span class="font-medium w-16">#{{ order.id }}</span>
+    <span class="text-forest/70 flex-1 min-w-[120px]">{{ order.user.display_name }}</span>
+    <span class="text-forest/50">{{ order.contact_phone }}</span>
+    <span class="font-semibold">GHS {{ order.total_amount }}</span>
+    <span class="text-xs {% if order.deposit_paid %}text-forest-light{% else %}text-clayred{% endif %}">Deposit: {% if order.deposit_paid %}Paid{% else %}Pending{% endif %}</span>
+    <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+  </a>
+  {% empty %}
+  <p class="p-6 text-sm text-forest/50 text-center">No orders found.</p>
+  {% endfor %}
 </div>
 {% endblock %}

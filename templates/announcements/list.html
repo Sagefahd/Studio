@@ -1,23 +1,17 @@
 {% extends 'base.html' %}
+{% block title %}Announcements — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="filmstrip"></div>
-<section class="py-5">
-  <div class="container">
-    <h1 class="section-title font-display">Announcements &amp; Events</h1>
-    <div class="row g-4">
-      {% for a in announcements %}
-      <div class="col-md-6">
-        <div class="card announcement-card h-100 p-4">
-          {% if a.is_upcoming %}<span class="badge bg-warning text-dark mb-2 align-self-start">Upcoming Event &middot; {{ a.event_date|date:"d M Y, H:i" }}</span>{% endif %}
-          <h5 class="font-display">{{ a.title }}</h5>
-          <p class="text-muted small">{{ a.body|truncatewords:30 }}</p>
-          <a href="{% url 'announcements:detail' a.pk %}" class="small fw-semibold">Read more &rarr;</a>
-        </div>
-      </div>
-      {% empty %}
-      <p class="text-muted">No announcements at the moment. Check back soon!</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<h1 class="font-display text-2xl font-bold mb-6">Announcements &amp; Events</h1>
+<div class="grid md:grid-cols-2 gap-5">
+  {% for a in announcements %}
+  <a href="{% url 'announcements:detail' a.pk %}" class="block bg-white rounded-2xl border border-forest/10 border-l-4 border-l-gold p-6 hover:shadow-lg transition">
+    {% if a.is_upcoming %}<span class="inline-block bg-gold/10 text-gold text-xs font-bold px-2 py-1 rounded-full mb-2">Upcoming Event &middot; {{ a.event_date|date:"d M Y, H:i" }}</span>{% endif %}
+    <h3 class="font-display font-bold text-lg mb-1">{{ a.title }}</h3>
+    <p class="text-sm text-forest/60 mb-2">{{ a.body|truncatewords:30 }}</p>
+    <span class="text-xs text-gold font-semibold">Read more &rarr;</span>
+  </a>
+  {% empty %}
+  <p class="text-forest/60 text-sm col-span-2">No announcements at the moment. Check back soon!</p>
+  {% endfor %}
+</div>
 {% endblock %}
