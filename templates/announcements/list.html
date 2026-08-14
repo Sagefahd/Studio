@@ -1,17 +1,20 @@
 {% extends 'base.html' %}
 {% block title %}Announcements — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<h1 class="font-display text-2xl font-bold mb-6">Announcements &amp; Events</h1>
-<div class="grid md:grid-cols-2 gap-5">
+<div class="mb-10 border-b hairline pb-6">
+  <p class="font-mono uppercase tracking-widest text-xs text-brass-dim mb-2">Journal</p>
+  <h1 class="font-display text-3xl md:text-4xl font-medium">Announcements &amp; Events</h1>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
   {% for a in announcements %}
-  <a href="{% url 'announcements:detail' a.pk %}" class="block bg-white rounded-2xl border border-forest/10 border-l-4 border-l-gold p-6 hover:shadow-lg transition">
-    {% if a.is_upcoming %}<span class="inline-block bg-gold/10 text-gold text-xs font-bold px-2 py-1 rounded-full mb-2">Upcoming Event &middot; {{ a.event_date|date:"d M Y, H:i" }}</span>{% endif %}
-    <h3 class="font-display font-bold text-lg mb-1">{{ a.title }}</h3>
-    <p class="text-sm text-forest/60 mb-2">{{ a.body|truncatewords:30 }}</p>
-    <span class="text-xs text-gold font-semibold">Read more &rarr;</span>
+  <a href="{% url 'announcements:detail' a.pk %}" class="group block card-frame border-l-2 border-l-clay hover:border-l-brass transition-colors p-7">
+    {% if a.is_upcoming %}<span class="inline-block font-mono text-[10px] uppercase tracking-widest text-clay mb-3">&#9679; Upcoming Event &middot; {{ a.event_date|date:"d M Y, H:i" }}</span>{% endif %}
+    <h3 class="font-display text-xl font-semibold mb-2 group-hover:text-clay transition-colors">{{ a.title }}</h3>
+    <p class="text-sm text-ink/60 mb-4">{{ a.body|truncatewords:30 }}</p>
+    <span class="text-xs font-mono uppercase text-brass-dim">Read more &rarr;</span>
   </a>
   {% empty %}
-  <p class="text-forest/60 text-sm col-span-2">No announcements at the moment. Check back soon!</p>
+  <p class="text-ink/60 text-sm col-span-2">No announcements at the moment. Check back soon!</p>
   {% endfor %}
 </div>
 {% endblock %}

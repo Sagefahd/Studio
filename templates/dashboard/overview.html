@@ -1,90 +1,91 @@
 {% extends 'dashboard/_base.html' %}
+{% load humanize %}
 {% block title %}Dashboard — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h1 class="font-display text-2xl font-bold mb-6">Business Overview</h1>
+<h1 class="font-display text-2xl font-medium mb-6">Business Overview</h1>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-  <div class="bg-white rounded-2xl border border-forest/10 p-5">
-    <p class="text-xs text-forest/50 mb-1">Total Orders</p>
-    <p class="font-display text-2xl font-bold">{{ total_orders }}</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-ink/10 border hairline mb-8">
+  <div class="bg-paper p-5">
+    <p class="text-xs font-mono uppercase text-ink/45 mb-2">Total Orders</p>
+    <p class="font-display text-3xl font-medium">{{ total_orders }}</p>
   </div>
-  <div class="bg-white rounded-2xl border border-forest/10 p-5">
-    <p class="text-xs text-forest/50 mb-1">Revenue Collected</p>
-    <p class="font-display text-2xl font-bold">GHS {{ total_revenue }}</p>
+  <div class="bg-paper p-5">
+    <p class="text-xs font-mono uppercase text-ink/45 mb-2">Revenue Collected</p>
+    <p class="font-display text-3xl font-medium">GHS {{ total_revenue|floatformat:2|intcomma }}</p>
   </div>
-  <div class="bg-white rounded-2xl border border-forest/10 p-5">
-    <p class="text-xs text-forest/50 mb-1">Pending Deposits</p>
-    <p class="font-display text-2xl font-bold text-gold">{{ pending_deposits }}</p>
+  <div class="bg-paper p-5">
+    <p class="text-xs font-mono uppercase text-ink/45 mb-2">Pending Deposits</p>
+    <p class="font-display text-3xl font-medium text-brass-dim">{{ pending_deposits }}</p>
   </div>
-  <div class="bg-white rounded-2xl border border-forest/10 p-5">
-    <p class="text-xs text-forest/50 mb-1">Outstanding Balances</p>
-    <p class="font-display text-2xl font-bold {% if outstanding_balances > 0 %}text-clayred{% endif %}">GHS {{ outstanding_balances }}</p>
+  <div class="bg-paper p-5">
+    <p class="text-xs font-mono uppercase text-ink/45 mb-2">Outstanding Balances</p>
+    <p class="font-display text-3xl font-medium {% if outstanding_balances > 0 %}text-clay{% endif %}">GHS {{ outstanding_balances|floatformat:2|intcomma }}</p>
   </div>
 </div>
 
-<div class="grid lg:grid-cols-5 gap-5 mb-8">
-  <div class="lg:col-span-3 bg-white rounded-2xl border border-forest/10 p-6">
-    <h2 class="font-semibold mb-4">Monthly Revenue</h2>
+<div class="grid lg:grid-cols-5 gap-6 mb-8">
+  <div class="lg:col-span-3 card-frame p-6">
+    <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-5">Monthly Revenue</h2>
     <canvas id="revenueChart" height="120"></canvas>
   </div>
-  <div class="lg:col-span-2 bg-white rounded-2xl border border-forest/10 p-6">
-    <h2 class="font-semibold mb-4">Orders by Status</h2>
+  <div class="lg:col-span-2 card-frame p-6">
+    <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-5">Orders by Status</h2>
     <canvas id="statusChart" height="160"></canvas>
   </div>
 </div>
 
-<div class="grid lg:grid-cols-5 gap-5 mb-8">
-  <div class="lg:col-span-3 bg-white rounded-2xl border border-forest/10 p-6">
-    <h2 class="font-semibold mb-4">Revenue by Service Category</h2>
+<div class="grid lg:grid-cols-5 gap-6 mb-8">
+  <div class="lg:col-span-3 card-frame p-6">
+    <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-5">Revenue by Service Category</h2>
     <canvas id="categoryChart" height="120"></canvas>
   </div>
-  <div class="lg:col-span-2 bg-white rounded-2xl border border-forest/10">
-    <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Top Packages</h2></div>
-    <div class="divide-y divide-forest/10">
+  <div class="lg:col-span-2 card-frame">
+    <div class="p-5 border-b hairline"><h2 class="font-mono uppercase text-xs tracking-widest text-ink/50">Top Packages</h2></div>
+    <div class="divide-y hairline">
       {% for p in top_packages %}
       <div class="flex items-center justify-between p-4 text-sm">
         <span>{{ p.items__package__name }}</span>
-        <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ p.count }}</span>
+        <span class="text-xs font-mono uppercase px-2.5 py-1 bg-brass/10 text-brass-dim">{{ p.count }}</span>
       </div>
       {% empty %}
-      <p class="p-5 text-sm text-forest/50">No orders yet.</p>
+      <p class="p-5 text-sm text-ink/50">No orders yet.</p>
       {% endfor %}
     </div>
   </div>
 </div>
 
-<div class="grid lg:grid-cols-5 gap-5">
-  <div class="lg:col-span-3 bg-white rounded-2xl border border-forest/10">
-    <div class="flex items-center justify-between p-5 border-b border-forest/10">
-      <h2 class="font-semibold">Recent Orders</h2>
-      <a href="{% url 'dashboard:order_list' %}" class="text-xs text-gold hover:underline">View all &rarr;</a>
+<div class="grid lg:grid-cols-5 gap-6">
+  <div class="lg:col-span-3 card-frame">
+    <div class="flex items-center justify-between p-5 border-b hairline">
+      <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50">Recent Orders</h2>
+      <a href="{% url 'dashboard:order_list' %}" class="text-xs font-mono uppercase text-brass-dim hover:text-clay transition">View all &rarr;</a>
     </div>
-    <div class="divide-y divide-forest/10">
+    <div class="divide-y hairline">
       {% for order in recent_orders %}
-      <a href="{% url 'dashboard:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-forest/5 transition text-sm flex-wrap gap-2">
-        <span class="font-medium">#{{ order.id }}</span>
-        <span class="text-forest/50">{{ order.user.display_name }}</span>
-        <span class="font-semibold">GHS {{ order.total_amount }}</span>
-        <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+      <a href="{% url 'dashboard:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-ink/5 transition text-sm flex-wrap gap-2">
+        <span class="font-mono font-medium">#{{ order.id }}</span>
+        <span class="text-ink/50">{{ order.user.display_name }}</span>
+        <span class="font-semibold">GHS {{ order.total_amount|floatformat:2|intcomma }}</span>
+        <span class="text-xs font-mono uppercase px-2.5 py-1 bg-brass/10 text-brass-dim">{{ order.get_status_display }}</span>
       </a>
       {% empty %}
-      <p class="p-5 text-sm text-forest/50">No orders yet.</p>
+      <p class="p-5 text-sm text-ink/50">No orders yet.</p>
       {% endfor %}
     </div>
   </div>
-  <div class="lg:col-span-2 bg-white rounded-2xl border border-forest/10">
-    <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Recent Payments</h2></div>
-    <div class="divide-y divide-forest/10">
+  <div class="lg:col-span-2 card-frame">
+    <div class="p-5 border-b hairline"><h2 class="font-mono uppercase text-xs tracking-widest text-ink/50">Recent Payments</h2></div>
+    <div class="divide-y hairline">
       {% for p in recent_payments %}
       <div class="flex items-center justify-between p-4 text-sm flex-wrap gap-2">
-        <span>#{{ p.order.id }} &middot; {{ p.get_payment_type_display }}</span>
-        <span class="font-semibold">GHS {{ p.amount }}</span>
-        {% if p.status == 'successful' %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-forest-light/10 text-forest-light">Paid</span>
-        {% elif p.status == 'failed' %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-clayred/10 text-clayred">Failed</span>
-        {% else %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">Pending</span>{% endif %}
+        <span class="font-mono text-xs">#{{ p.order.id }} &middot; {{ p.get_payment_type_display }}</span>
+        <span class="font-semibold">GHS {{ p.amount|floatformat:2|intcomma }}</span>
+        {% if p.status == 'successful' %}<span class="text-xs font-mono uppercase px-2 py-1 bg-moss/10 text-moss">Paid</span>
+        {% elif p.status == 'failed' %}<span class="text-xs font-mono uppercase px-2 py-1 bg-clay/10 text-clay">Failed</span>
+        {% else %}<span class="text-xs font-mono uppercase px-2 py-1 bg-brass/10 text-brass-dim">Pending</span>{% endif %}
       </div>
       {% empty %}
-      <p class="p-5 text-sm text-forest/50">No payments yet.</p>
+      <p class="p-5 text-sm text-ink/50">No payments yet.</p>
       {% endfor %}
     </div>
   </div>
@@ -94,11 +95,13 @@
 {% block extra_scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#15140F99';
 new Chart(document.getElementById('revenueChart'), {
   type: 'line',
   data: {
     labels: {{ month_labels_json|safe }},
-    datasets: [{ label: 'Revenue (GHS)', data: {{ month_totals_json|safe }}, borderColor: '#B5482A', backgroundColor: 'rgba(181,72,42,.12)', fill: true, tension: .3 }]
+    datasets: [{ label: 'Revenue (GHS)', data: {{ month_totals_json|safe }}, borderColor: '#BC4E2C', backgroundColor: 'rgba(188,78,44,.12)', fill: true, tension: .3 }]
   },
   options: { plugins: { legend: { display: false } } }
 });
@@ -106,14 +109,14 @@ new Chart(document.getElementById('statusChart'), {
   type: 'doughnut',
   data: {
     labels: {{ status_labels_json|safe }},
-    datasets: [{ data: {{ status_counts_json|safe }}, backgroundColor: ['#C9A24B','#B5482A','#1E2A22','#8a8074','#E4C983','#2E4234'] }]
+    datasets: [{ data: {{ status_counts_json|safe }}, backgroundColor: ['#C79A46','#BC4E2C','#15140F','#8a8074','#E2C57E','#3F5142'] }]
   }
 });
 new Chart(document.getElementById('categoryChart'), {
   type: 'bar',
   data: {
     labels: {{ category_labels_json|safe }},
-    datasets: [{ label: 'Revenue (GHS)', data: {{ category_totals_json|safe }}, backgroundColor: '#C9A24B' }]
+    datasets: [{ label: 'Revenue (GHS)', data: {{ category_totals_json|safe }}, backgroundColor: '#C79A46' }]
   },
   options: { plugins: { legend: { display: false } } }
 });

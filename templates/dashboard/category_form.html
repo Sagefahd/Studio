@@ -1,18 +1,18 @@
 {% extends 'dashboard/_base.html' %}
 {% block title %}{% if instance %}Edit{% else %}New{% endif %} Category — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h1 class="font-display text-2xl font-bold mb-6">{% if instance %}Edit{% else %}New{% endif %} Category</h1>
-<div class="bg-white rounded-2xl border border-forest/10 p-6 max-w-xl">
-  <form method="post" enctype="multipart/form-data" class="space-y-4">
+<h1 class="font-display text-2xl font-medium mb-6">{% if instance %}Edit{% else %}New{% endif %} Category</h1>
+<div class="card-frame p-7 max-w-xl">
+  <form method="post" enctype="multipart/form-data" class="space-y-5">
     {% csrf_token %}
     {% for field in form %}
     <div>
-      <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
+      <label class="block text-xs font-mono uppercase tracking-wide text-ink/50 mb-1.5">{{ field.label }}</label>
       {{ field }}
-      {% if field.errors %}<p class="text-clayred text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
+      {% if field.errors %}<p class="text-clay text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
     </div>
     {% endfor %}
-    <button type="submit" class="bg-forest hover:bg-forest-light text-sand font-semibold px-6 py-2.5 rounded-full transition">Save Category</button>
+    <button type="submit" class="bg-ink hover:bg-moss-dark text-paper font-semibold px-6 py-3 transition">Save Category</button>
   </form>
 </div>
 {% endblock %}

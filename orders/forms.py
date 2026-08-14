@@ -2,7 +2,7 @@ from django import forms
 
 from .models import Order
 
-INPUT = "w-full border border-forest/20 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold"
+INPUT = "underline-input"
 
 
 class CheckoutForm(forms.ModelForm):

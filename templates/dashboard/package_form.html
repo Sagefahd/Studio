@@ -1,35 +1,35 @@
 {% extends 'dashboard/_base.html' %}
 {% block title %}{% if instance %}Edit{% else %}New{% endif %} Package — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h1 class="font-display text-2xl font-bold mb-6">{% if instance %}Edit{% else %}New{% endif %} Package</h1>
-<div class="bg-white rounded-2xl border border-forest/10 p-6 max-w-2xl">
-  <form method="post" enctype="multipart/form-data" class="space-y-4">
+<h1 class="font-display text-2xl font-medium mb-6">{% if instance %}Edit{% else %}New{% endif %} Package</h1>
+<div class="card-frame p-7 max-w-2xl">
+  <form method="post" enctype="multipart/form-data" class="space-y-5">
     {% csrf_token %}
     {% for field in form %}
     <div>
-      <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
+      <label class="block text-xs font-mono uppercase tracking-wide text-ink/50 mb-1.5">{{ field.label }}</label>
       {{ field }}
-      {% if field.errors %}<p class="text-clayred text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
+      {% if field.errors %}<p class="text-clay text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
     </div>
     {% endfor %}
 
-    <div class="border-t border-forest/10 pt-4">
-      <h2 class="font-semibold mb-1">Package Features</h2>
-      <p class="text-xs text-forest/50 mb-3">e.g. "5 edited pictures", "4 retouched photos"</p>
+    <div class="border-t hairline pt-5">
+      <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-1">Package Features</h2>
+      <p class="text-xs text-ink/45 mb-4">e.g. "5 edited pictures", "4 retouched photos"</p>
       {{ formset.management_form }}
       <div class="space-y-2">
         {% for f in formset %}
         <div class="flex items-center gap-2">
           <div class="flex-1">{{ f.text }}</div>
           <div class="w-20">{{ f.order }}</div>
-          {% if f.instance.pk %}<label class="flex items-center gap-1 text-xs text-clayred">{{ f.DELETE }} Delete</label>{% endif %}
+          {% if f.instance.pk %}<label class="flex items-center gap-1 text-xs text-clay">{{ f.DELETE }} Delete</label>{% endif %}
           {{ f.id }}
         </div>
         {% endfor %}
       </div>
     </div>
 
-    <button type="submit" class="bg-forest hover:bg-forest-light text-sand font-semibold px-6 py-2.5 rounded-full transition mt-2">Save Package</button>
+    <button type="submit" class="bg-ink hover:bg-moss-dark text-paper font-semibold px-6 py-3 transition mt-2">Save Package</button>
   </form>
 </div>
 {% endblock %}

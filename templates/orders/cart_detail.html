@@ -1,42 +1,46 @@
 {% extends 'base.html' %}
+{% load humanize %}
 {% block title %}Your Selection — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<h1 class="font-display text-2xl font-bold mb-6">Your Selection</h1>
+<div class="mb-10 border-b hairline pb-6">
+  <p class="font-mono uppercase tracking-widest text-xs text-brass-dim mb-2">Selection</p>
+  <h1 class="font-display text-3xl md:text-4xl font-medium">Your Selection</h1>
+</div>
 
 {% if cart.is_empty %}
-<div class="text-center py-16">
-  <p class="text-forest/60 mb-4">You haven't selected any packages yet.</p>
-  <a href="{% url 'catalog:package_list' %}" class="text-gold font-semibold hover:underline">Browse Packages &rarr;</a>
+<div class="text-center py-20 border hairline">
+  <p class="text-ink/60 mb-4">You haven't selected any packages yet.</p>
+  <a href="{% url 'catalog:package_list' %}" class="text-brass-dim font-semibold hover:text-clay transition">Browse Packages &rarr;</a>
 </div>
 {% else %}
-<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+<div class="card-frame divide-y hairline">
   {% for item in cart %}
-  <div class="flex items-center gap-4 p-4 flex-wrap">
+  <div class="flex items-center gap-4 p-5 flex-wrap">
     <div class="flex-1 min-w-[160px]">
       <p class="font-medium text-sm">{{ item.package.name }}</p>
-      <p class="text-xs text-forest/50">{{ item.package.category.name }} &middot; GHS {{ item.package.price }} each</p>
+      <p class="text-xs text-ink/50 font-mono">{{ item.package.category.name }} &middot; GHS {{ item.package.price|floatformat:2|intcomma }} each</p>
     </div>
     <form action="{% url 'orders:cart_update' item.package.id %}" method="post" class="flex items-center gap-2">
       {% csrf_token %}
-      <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="w-16 border border-forest/20 rounded-lg px-2 py-1 text-sm">
-      <button class="text-xs text-gold font-medium hover:underline">Update</button>
+      <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="20" class="w-16 border hairline px-2 py-1.5 text-sm focus:outline-none focus:border-brass">
+      <button class="text-xs text-brass-dim font-medium hover:text-clay transition">Update</button>
     </form>
-    <p class="font-semibold w-28 text-right">GHS {{ item.subtotal }}</p>
+    <p class="font-display font-semibold w-32 text-right">GHS {{ item.subtotal|floatformat:2|intcomma }}</p>
     <form action="{% url 'orders:cart_remove' item.package.id %}" method="post">
       {% csrf_token %}
-      <button class="text-clayred text-xs hover:underline">Remove</button>
+      <button class="text-clay text-xs hover:underline">Remove</button>
     </form>
   </div>
   {% endfor %}
 </div>
 
-<div class="flex justify-end mt-6">
-  <div class="w-full md:w-80 bg-white rounded-2xl border border-forest/10 p-6">
-    <div class="flex justify-between mb-4">
-      <span class="text-forest/60">Total</span>
-      <span class="font-display font-bold text-xl">GHS {{ cart.total }}</span>
+<div class="flex justify-end mt-8">
+  <div class="w-full md:w-80 card-frame p-6">
+    <div class="flex justify-between mb-5 pb-5 border-b hairline">
+      <span class="text-ink/60 font-mono text-sm uppercase">Total</span>
+      <span class="font-display font-semibold text-2xl">GHS {{ cart.total|floatformat:2|intcomma }}</span>
     </div>
-    <a href="{% url 'orders:checkout' %}" class="block text-center bg-forest hover:bg-forest-light text-sand font-semibold py-3 rounded-full transition">
+    <a href="{% url 'orders:checkout' %}" class="block text-center bg-ink hover:bg-moss-dark text-paper font-semibold py-3.5 transition">
       Proceed to Checkout
     </a>
   </div>

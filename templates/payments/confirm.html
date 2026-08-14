@@ -1,22 +1,23 @@
 {% extends 'base.html' %}
+{% load humanize %}
 {% block title %}Payment Status — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="max-w-md mx-auto bg-white rounded-2xl border border-forest/10 p-8 text-center">
+<div class="max-w-md mx-auto mt-6 card-frame p-10 text-center">
   {% if payment.status == 'successful' %}
-    <i class="bi bi-check-circle-fill text-5xl text-forest-light"></i>
-    <h1 class="font-display text-2xl font-bold mt-3 mb-2">Payment Successful</h1>
-    <p class="text-forest/60 mb-6">GHS {{ payment.amount }} received for Order #{{ payment.order.id }}.</p>
-    <a href="{% url 'orders:order_detail' payment.order.id %}" class="inline-block bg-forest hover:bg-forest-light text-sand font-semibold px-6 py-3 rounded-full transition">View Order</a>
+    <i class="bi bi-check-circle-fill text-5xl text-moss"></i>
+    <h1 class="font-display text-2xl font-medium mt-4 mb-2">Payment Successful</h1>
+    <p class="text-ink/60 mb-8">GHS {{ payment.amount|floatformat:2|intcomma }} received for Order #{{ payment.order.id }}.</p>
+    <a href="{% url 'orders:order_detail' payment.order.id %}" class="inline-block bg-ink hover:bg-moss-dark text-paper font-semibold px-7 py-3.5 transition">View Order</a>
   {% elif payment.status == 'failed' %}
-    <i class="bi bi-x-circle-fill text-5xl text-clayred"></i>
-    <h1 class="font-display text-2xl font-bold mt-3 mb-2">Payment Failed</h1>
-    <p class="text-forest/60 mb-6">{{ payment.provider_message|default:"Please try again." }}</p>
-    <a href="{% url 'orders:order_detail' payment.order.id %}" class="inline-block border border-forest/20 hover:border-gold hover:text-gold font-semibold px-6 py-3 rounded-full transition">Back to Order</a>
+    <i class="bi bi-x-circle-fill text-5xl text-clay"></i>
+    <h1 class="font-display text-2xl font-medium mt-4 mb-2">Payment Failed</h1>
+    <p class="text-ink/60 mb-8">{{ payment.provider_message|default:"Please try again." }}</p>
+    <a href="{% url 'orders:order_detail' payment.order.id %}" class="inline-block border hairline hover:border-brass hover:text-brass-dim font-semibold px-7 py-3.5 transition">Back to Order</a>
   {% else %}
-    <i class="bi bi-hourglass-split text-5xl text-gold"></i>
-    <h1 class="font-display text-2xl font-bold mt-3 mb-2">Waiting for Approval</h1>
-    <p class="text-forest/60 mb-6">Please approve the payment prompt on your phone, then refresh this page.</p>
-    <a href="{% url 'payments:confirm' payment.id %}" class="inline-block bg-clayred hover:bg-clayred/90 text-white font-semibold px-6 py-3 rounded-full transition">I've Approved &mdash; Refresh Status</a>
+    <i class="bi bi-hourglass-split text-5xl text-brass"></i>
+    <h1 class="font-display text-2xl font-medium mt-4 mb-2">Waiting for Approval</h1>
+    <p class="text-ink/60 mb-8">Please approve the payment prompt on your phone, then refresh this page.</p>
+    <a href="{% url 'payments:confirm' payment.id %}" class="inline-block bg-clay hover:bg-clay-dark text-white font-semibold px-7 py-3.5 transition">I've Approved &mdash; Refresh Status</a>
   {% endif %}
 </div>
 {% endblock %}

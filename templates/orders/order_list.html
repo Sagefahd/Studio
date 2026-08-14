@@ -1,23 +1,27 @@
 {% extends 'base.html' %}
+{% load humanize %}
 {% block title %}My Orders — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<h1 class="font-display text-2xl font-bold mb-6">My Orders</h1>
+<div class="mb-10 border-b hairline pb-6">
+  <p class="font-mono uppercase tracking-widest text-xs text-brass-dim mb-2">Account</p>
+  <h1 class="font-display text-3xl md:text-4xl font-medium">My Orders</h1>
+</div>
 
 {% if orders %}
-<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+<div class="card-frame divide-y hairline">
   {% for order in orders %}
-  <a href="{% url 'orders:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-forest/5 transition text-sm flex-wrap gap-2">
-    <span class="font-medium">Order #{{ order.id }}</span>
-    <span class="text-forest/50">{{ order.created_at|date:"M d, Y" }}</span>
-    <span class="font-semibold">GHS {{ order.total_amount }}</span>
-    <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+  <a href="{% url 'orders:order_detail' order.id %}" class="flex items-center justify-between p-5 hover:bg-ink/5 transition text-sm flex-wrap gap-2">
+    <span class="font-mono font-medium">#{{ order.id }}</span>
+    <span class="text-ink/50">{{ order.created_at|date:"M d, Y" }}</span>
+    <span class="font-display font-semibold">GHS {{ order.total_amount|floatformat:2|intcomma }}</span>
+    <span class="text-xs font-mono uppercase tracking-wide px-2.5 py-1 bg-brass/10 text-brass-dim">{{ order.get_status_display }}</span>
   </a>
   {% endfor %}
 </div>
 {% else %}
-<div class="text-center py-16">
-  <p class="text-forest/60 mb-4">You haven't placed any orders yet.</p>
-  <a href="{% url 'catalog:package_list' %}" class="text-gold font-semibold hover:underline">Browse Packages &rarr;</a>
+<div class="text-center py-20 border hairline">
+  <p class="text-ink/60 mb-4">You haven't placed any orders yet.</p>
+  <a href="{% url 'catalog:package_list' %}" class="text-brass-dim font-semibold hover:text-clay transition">Browse Packages &rarr;</a>
 </div>
 {% endif %}
 {% endblock %}

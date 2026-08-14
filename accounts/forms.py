@@ -4,7 +4,7 @@ from django import forms
 
 from .models import User
 
-INPUT = "w-full border border-forest/20 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold"
+INPUT = "underline-input"
 
 
 def clean_gh_phone(value):

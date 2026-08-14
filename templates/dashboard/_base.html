@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="grid md:grid-cols-[220px_1fr] gap-8">
-  <aside class="space-y-1">
-    <p class="text-xs uppercase tracking-widest text-forest/40 font-semibold mb-3 px-3">Owner Dashboard</p>
-    <a href="{% url 'dashboard:overview' %}" class="block px-3 py-2 rounded-lg text-sm font-medium {% if active == 'overview' %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">Overview</a>
-    <a href="{% url 'dashboard:order_list' %}" class="block px-3 py-2 rounded-lg text-sm font-medium {% if active == 'orders' %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">Orders &amp; Payments</a>
-    <a href="{% url 'dashboard:category_list' %}" class="block px-3 py-2 rounded-lg text-sm font-medium {% if active == 'categories' %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">Categories</a>
-    <a href="{% url 'dashboard:package_list' %}" class="block px-3 py-2 rounded-lg text-sm font-medium {% if active == 'packages' %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">Packages</a>
-    <a href="{% url 'dashboard:announcement_list' %}" class="block px-3 py-2 rounded-lg text-sm font-medium {% if active == 'announcements' %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">Announcements</a>
-    <a href="{% url 'dashboard:customer_list' %}" class="block px-3 py-2 rounded-lg text-sm font-medium {% if active == 'customers' %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">Customers</a>
+<div class="grid md:grid-cols-[230px_1fr] gap-8 -mt-10">
+  <aside class="bg-ink text-paper -mx-5 md:mx-0 px-5 md:px-4 py-8 md:sticky md:top-20 md:h-fit space-y-1">
+    <p class="text-[11px] font-mono uppercase tracking-widest text-brass mb-4 px-3">Owner Dashboard</p>
+    <a href="{% url 'dashboard:overview' %}" class="block px-3 py-2.5 text-sm font-medium transition {% if active == 'overview' %}bg-brass text-ink{% else %}text-paper/70 hover:bg-paper/5 hover:text-paper{% endif %}">Overview</a>
+    <a href="{% url 'dashboard:order_list' %}" class="block px-3 py-2.5 text-sm font-medium transition {% if active == 'orders' %}bg-brass text-ink{% else %}text-paper/70 hover:bg-paper/5 hover:text-paper{% endif %}">Orders &amp; Payments</a>
+    <a href="{% url 'dashboard:category_list' %}" class="block px-3 py-2.5 text-sm font-medium transition {% if active == 'categories' %}bg-brass text-ink{% else %}text-paper/70 hover:bg-paper/5 hover:text-paper{% endif %}">Categories</a>
+    <a href="{% url 'dashboard:package_list' %}" class="block px-3 py-2.5 text-sm font-medium transition {% if active == 'packages' %}bg-brass text-ink{% else %}text-paper/70 hover:bg-paper/5 hover:text-paper{% endif %}">Packages</a>
+    <a href="{% url 'dashboard:announcement_list' %}" class="block px-3 py-2.5 text-sm font-medium transition {% if active == 'announcements' %}bg-brass text-ink{% else %}text-paper/70 hover:bg-paper/5 hover:text-paper{% endif %}">Announcements</a>
+    <a href="{% url 'dashboard:customer_list' %}" class="block px-3 py-2.5 text-sm font-medium transition {% if active == 'customers' %}bg-brass text-ink{% else %}text-paper/70 hover:bg-paper/5 hover:text-paper{% endif %}">Customers</a>
   </aside>
 
-  <div>
+  <div class="pt-10 md:pt-10">
     {% block dashboard_content %}{% endblock %}
   </div>
 </div>

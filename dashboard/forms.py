@@ -4,7 +4,7 @@ from announcements.models import Announcement
 from catalog.models import Package, PackageFeature, ServiceCategory
 from orders.models import Order
 
-INPUT = "w-full border border-forest/20 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold"
+INPUT = "underline-input"
 
 
 class ServiceCategoryForm(forms.ModelForm):
@@ -16,7 +16,7 @@ class ServiceCategoryForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'class': INPUT, 'rows': 2}),
             'icon': forms.TextInput(attrs={'class': INPUT, 'placeholder': 'bi-camera'}),
             'order': forms.NumberInput(attrs={'class': INPUT}),
-            'is_active': forms.CheckboxInput(attrs={'class': 'accent-gold h-4 w-4'}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'accent-brass h-4 w-4'}),
         }
 
 
@@ -31,8 +31,8 @@ class PackageForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'class': INPUT, 'rows': 3}),
             'price': forms.NumberInput(attrs={'class': INPUT}),
             'duration': forms.TextInput(attrs={'class': INPUT, 'placeholder': 'e.g. Half day'}),
-            'is_active': forms.CheckboxInput(attrs={'class': 'accent-gold h-4 w-4'}),
-            'is_featured': forms.CheckboxInput(attrs={'class': 'accent-gold h-4 w-4'}),
+            'is_active': forms.CheckboxInput(attrs={'class': 'accent-brass h-4 w-4'}),
+            'is_featured': forms.CheckboxInput(attrs={'class': 'accent-brass h-4 w-4'}),
         }
 
 
@@ -53,7 +53,7 @@ class AnnouncementForm(forms.ModelForm):
             'title': forms.TextInput(attrs={'class': INPUT}),
             'body': forms.Textarea(attrs={'class': INPUT, 'rows': 4}),
             'event_date': forms.DateTimeInput(attrs={'class': INPUT, 'type': 'datetime-local'}),
-            'is_published': forms.CheckboxInput(attrs={'class': 'accent-gold h-4 w-4'}),
+            'is_published': forms.CheckboxInput(attrs={'class': 'accent-brass h-4 w-4'}),
         }
 
 

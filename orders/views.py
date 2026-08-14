@@ -11,12 +11,23 @@ from .forms import CheckoutForm
 from .models import Order, OrderItem
 
 
+def _parse_quantity(raw, default=1, minimum=1, maximum=20):
+    """Safely parse a quantity from POST data, clamped to a sane range.
+    Never raises — bad input (non-numeric, empty, absurdly large) just
+    falls back to the default instead of crashing the request."""
+    try:
+        qty = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return max(minimum, min(qty, maximum))
+
+
 @require_POST
 def cart_add(request, package_id):
     package = get_object_or_404(Package, id=package_id, is_active=True)
     cart = Cart(request)
-    qty = int(request.POST.get('quantity', 1))
-    cart.add(package, quantity=max(qty, 1))
+    qty = _parse_quantity(request.POST.get('quantity', 1))
+    cart.add(package, quantity=qty)
     messages.success(request, f"Added '{package.name}' to your selection.")
     return redirect(request.POST.get('next') or 'orders:cart_detail')
 
@@ -24,7 +35,7 @@ def cart_add(request, package_id):
 @require_POST
 def cart_update(request, package_id):
     cart = Cart(request)
-    qty = int(request.POST.get('quantity', 1))
+    qty = _parse_quantity(request.POST.get('quantity', 1))
     cart.set_quantity(package_id, qty)
     return redirect('orders:cart_detail')
 

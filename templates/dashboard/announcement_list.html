@@ -1,24 +1,24 @@
 {% extends 'dashboard/_base.html' %}
 {% block title %}Announcements — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<div class="flex items-center justify-between mb-6">
-  <h1 class="font-display text-2xl font-bold">Announcements</h1>
-  <a href="{% url 'dashboard:announcement_create' %}" class="bg-forest hover:bg-forest-light text-sand font-semibold px-5 py-2.5 rounded-full transition text-sm"><i class="bi bi-plus-lg"></i> New Announcement</a>
+<div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+  <h1 class="font-display text-2xl font-medium">Announcements</h1>
+  <a href="{% url 'dashboard:announcement_create' %}" class="bg-ink hover:bg-moss-dark text-paper font-semibold px-5 py-2.5 transition text-sm"><i class="bi bi-plus-lg"></i> New Announcement</a>
 </div>
-<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+<div class="card-frame divide-y hairline">
   {% for a in announcements %}
   <div class="flex items-center justify-between p-4 text-sm flex-wrap gap-2">
     <span class="font-medium flex-1 min-w-[160px]">{{ a.title }}</span>
-    <span class="text-forest/50">{{ a.event_date|date:"d M Y H:i"|default:"—" }}</span>
-    {% if a.is_published %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-forest-light/10 text-forest-light">Published</span>
-    {% else %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-forest/10 text-forest/50">Draft</span>{% endif %}
-    <div class="flex gap-2">
-      <a href="{% url 'dashboard:announcement_edit' a.pk %}" class="text-xs text-gold hover:underline">Edit</a>
-      <a href="{% url 'dashboard:announcement_delete' a.pk %}" class="text-xs text-clayred hover:underline">Delete</a>
+    <span class="text-ink/50 font-mono text-xs">{{ a.event_date|date:"d M Y H:i"|default:"—" }}</span>
+    {% if a.is_published %}<span class="text-xs font-mono uppercase px-2.5 py-1 bg-moss/10 text-moss">Published</span>
+    {% else %}<span class="text-xs font-mono uppercase px-2.5 py-1 bg-ink/5 text-ink/50">Draft</span>{% endif %}
+    <div class="flex gap-3">
+      <a href="{% url 'dashboard:announcement_edit' a.pk %}" class="text-xs text-brass-dim hover:text-clay transition">Edit</a>
+      <a href="{% url 'dashboard:announcement_delete' a.pk %}" class="text-xs text-clay hover:underline">Delete</a>
     </div>
   </div>
   {% empty %}
-  <p class="p-6 text-sm text-forest/50 text-center">No announcements yet.</p>
+  <p class="p-6 text-sm text-ink/50 text-center">No announcements yet.</p>
   {% endfor %}
 </div>
 {% endblock %}

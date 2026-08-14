@@ -1,18 +1,18 @@
 {% extends 'dashboard/_base.html' %}
 {% block title %}Customers — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h1 class="font-display text-2xl font-bold mb-6">Customers</h1>
-<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+<h1 class="font-display text-2xl font-medium mb-6">Customers</h1>
+<div class="card-frame divide-y hairline">
   {% for c in customers %}
   <div class="flex items-center justify-between p-4 text-sm flex-wrap gap-2">
     <span class="font-medium flex-1 min-w-[140px]">{{ c.display_name }}</span>
-    <span class="text-forest/50">{{ c.phone_number }}</span>
-    <span class="text-forest/50">{{ c.location|default:"—" }}</span>
-    <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ c.order_count }} order{{ c.order_count|pluralize }}</span>
-    <span class="text-forest/40 text-xs">Joined {{ c.date_joined|date:"d M Y" }}</span>
+    <span class="text-ink/50 font-mono text-xs">{{ c.phone_number }}</span>
+    <span class="text-ink/50">{{ c.location|default:"—" }}</span>
+    <span class="text-xs font-mono uppercase px-2.5 py-1 bg-brass/10 text-brass-dim">{{ c.order_count }} order{{ c.order_count|pluralize }}</span>
+    <span class="text-ink/40 text-xs font-mono">Joined {{ c.date_joined|date:"d M Y" }}</span>
   </div>
   {% empty %}
-  <p class="p-6 text-sm text-forest/50 text-center">No customers yet.</p>
+  <p class="p-6 text-sm text-ink/50 text-center">No customers yet.</p>
   {% endfor %}
 </div>
 {% endblock %}

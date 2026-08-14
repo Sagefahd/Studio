@@ -1,18 +1,23 @@
 {% extends 'base.html' %}
 {% block title %}Packages — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="flex flex-col md:flex-row gap-8">
-  <aside class="md:w-56 shrink-0">
-    <h2 class="font-display font-bold text-lg mb-3">Categories</h2>
+<div class="mb-10 border-b hairline pb-6">
+  <p class="font-mono uppercase tracking-widest text-xs text-brass-dim mb-2">Catalog</p>
+  <h1 class="font-display text-3xl md:text-4xl font-medium">Our Packages</h1>
+</div>
+
+<div class="flex flex-col md:flex-row gap-10">
+  <aside class="md:w-52 shrink-0">
+    <p class="font-mono uppercase tracking-widest text-[11px] text-ink/40 mb-3">Filter by category</p>
     <ul class="space-y-1 text-sm">
       <li>
-        <a href="{% url 'catalog:package_list' %}" class="block px-3 py-2 rounded-lg {% if not selected_category %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">
+        <a href="{% url 'catalog:package_list' %}" class="block px-3 py-2 {% if not selected_category %}bg-ink text-paper{% else %}hover:bg-ink/5{% endif %}">
           All packages
         </a>
       </li>
       {% for cat in categories %}
       <li>
-        <a href="?category={{ cat.slug }}" class="block px-3 py-2 rounded-lg {% if selected_category == cat.slug %}bg-forest text-sand{% else %}hover:bg-forest/5{% endif %}">
+        <a href="?category={{ cat.slug }}" class="block px-3 py-2 {% if selected_category == cat.slug %}bg-ink text-paper{% else %}hover:bg-ink/5{% endif %}">
           {{ cat.name }}
         </a>
       </li>
@@ -22,14 +27,13 @@
 
   <div class="flex-1">
     <div class="flex items-center justify-between mb-6">
-      <h1 class="font-display text-2xl font-bold">Our Packages</h1>
-      <span class="text-sm text-forest/50">{{ packages|length }} package{{ packages|length|pluralize }}</span>
+      <span class="text-xs font-mono uppercase text-ink/40">{{ packages|length }} package{{ packages|length|pluralize }} found</span>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
       {% for package in packages %}
         {% include 'catalog/_package_card.html' %}
       {% empty %}
-      <p class="text-forest/60 text-sm col-span-3">No packages available in this category yet.</p>
+      <p class="text-ink/60 text-sm col-span-3">No packages available in this category yet.</p>
       {% endfor %}
     </div>
   </div>

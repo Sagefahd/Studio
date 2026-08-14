@@ -1,57 +1,61 @@
 {% extends 'base.html' %}
+{% load humanize %}
 {% block title %}Order #{{ order.id }} — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="flex items-center gap-3 mb-6">
-  <h1 class="font-display text-2xl font-bold">Order #{{ order.id }}</h1>
-  <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+<div class="flex items-center gap-4 mb-10 border-b hairline pb-6 flex-wrap">
+  <div>
+    <p class="font-mono uppercase tracking-widest text-xs text-brass-dim mb-2">Order</p>
+    <h1 class="font-display text-3xl md:text-4xl font-medium">#{{ order.id }}</h1>
+  </div>
+  <span class="text-xs font-mono uppercase tracking-wide px-2.5 py-1 bg-brass/10 text-brass-dim ml-auto">{{ order.get_status_display }}</span>
 </div>
 
 <div class="grid md:grid-cols-3 gap-8">
   <div class="md:col-span-2 space-y-6">
-    <div class="bg-white rounded-2xl border border-forest/10">
-      <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Items</h2></div>
-      <div class="divide-y divide-forest/10">
+    <div class="card-frame">
+      <div class="p-5 border-b hairline"><h2 class="font-mono uppercase text-xs tracking-widest text-ink/50">Items</h2></div>
+      <div class="divide-y hairline">
         {% for item in order.items.all %}
         <div class="flex justify-between p-4 text-sm">
           <span>{{ item.quantity }} &times; {{ item.package_name }}</span>
-          <span class="font-semibold">GHS {{ item.subtotal }}</span>
+          <span class="font-semibold">GHS {{ item.subtotal|floatformat:2|intcomma }}</span>
         </div>
         {% endfor %}
       </div>
-      <div class="flex justify-between font-bold p-4 border-t border-forest/10">
-        <span>Total</span><span>GHS {{ order.total_amount }}</span>
+      <div class="flex justify-between font-display font-semibold p-4 border-t hairline">
+        <span>Total</span><span>GHS {{ order.total_amount|floatformat:2|intcomma }}</span>
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-forest/10 p-6">
-      <h2 class="font-semibold mb-3">Booking Details</h2>
-      <p class="text-sm mb-1"><strong>Contact:</strong> {{ order.contact_phone }}</p>
-      <p class="text-sm mb-1"><strong>Location:</strong> {{ order.location }}</p>
-      {% if order.preferred_date %}<p class="text-sm mb-1"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
+    <div class="card-frame p-6">
+      <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-4">Booking Details</h2>
+      <p class="text-sm mb-1.5"><strong>Contact:</strong> {{ order.contact_phone }}</p>
+      <p class="text-sm mb-1.5"><strong>Location:</strong> {{ order.location }}</p>
+      {% if order.preferred_date %}<p class="text-sm mb-1.5"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
       {% if order.notes %}<p class="text-sm"><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
     </div>
   </div>
 
-  <div class="bg-white rounded-2xl border border-forest/10 p-6 h-fit">
-    <h2 class="font-semibold mb-4">Payment</h2>
+  <div class="card-frame p-6 h-fit">
+    <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-4">Payment</h2>
     <div class="flex justify-between text-sm mb-2">
       <span>Deposit (50%)</span>
-      <span>{% if order.deposit_paid %}<span class="text-forest-light font-semibold"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.deposit_amount }}{% endif %}</span>
+      <span>{% if order.deposit_paid %}<span class="text-moss font-semibold"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.deposit_amount|floatformat:2|intcomma }}{% endif %}</span>
     </div>
     {% if not order.deposit_paid %}
-    <a href="{% url 'payments:pay_deposit' order.id %}" class="block text-center bg-clayred hover:bg-clayred/90 text-white font-semibold py-3 rounded-full transition mb-4">Pay Deposit</a>
+    <a href="{% url 'payments:pay_deposit' order.id %}" class="block text-center bg-clay hover:bg-clay-dark text-white font-semibold py-3 transition mb-4">Pay Deposit</a>
     {% endif %}
 
     <div class="flex justify-between text-sm mb-2">
       <span>Balance</span>
-      <span>{% if order.balance_paid %}<span class="text-forest-light font-semibold"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.balance_amount }}{% endif %}</span>
+      <span>{% if order.balance_paid %}<span class="text-moss font-semibold"><i class="bi bi-check-circle-fill"></i> Paid</span>{% else %}GHS {{ order.balance_amount|floatformat:2|intcomma }}{% endif %}</span>
     </div>
     {% if order.deposit_paid and not order.balance_paid %}
-    <a href="{% url 'payments:pay_balance' order.id %}" class="block text-center bg-clayred hover:bg-clayred/90 text-white font-semibold py-3 rounded-full transition">Pay Balance</a>
+    <a href="{% url 'payments:pay_balance' order.id %}" class="block text-center bg-clay hover:bg-clay-dark text-white font-semibold py-3 transition">Pay Balance</a>
     {% endif %}
 
-    <div class="border-t border-forest/10 mt-6 pt-4">
-      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hi%2C%20I%20have%20a%20question%20about%20order%20%23{{ order.id }}" target="_blank" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3 rounded-full transition"><i class="bi bi-whatsapp"></i> Ask about this order</a>
+    <div class="border-t hairline mt-6 pt-5">
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hi%2C%20I%20have%20a%20question%20about%20order%20%23{{ order.id }}" target="_blank" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-3 transition"><i class="bi bi-whatsapp"></i> Ask about this order</a>
     </div>
   </div>
 </div>

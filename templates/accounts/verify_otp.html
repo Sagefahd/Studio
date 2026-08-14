@@ -1,21 +1,53 @@
 {% extends 'base.html' %}
 {% block title %}Verify Code — {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<div class="max-w-md mx-auto bg-white rounded-2xl border border-forest/10 p-8 mt-8">
-  <div class="text-center mb-6">
-    <i class="bi bi-shield-check text-4xl text-gold"></i>
-    <h1 class="font-display text-2xl font-bold mt-2">Enter Verification Code</h1>
-    <p class="text-sm text-forest/60">We sent a code to <span class="font-medium text-forest">{{ phone_number }}</span></p>
+<div class="max-w-md mx-auto mt-6">
+  <div class="text-center mb-8">
+    <p class="font-mono uppercase tracking-widest text-xs text-brass-dim mb-3">Verification</p>
+    <h1 class="font-display text-3xl font-medium">Enter Your Code</h1>
+    <p class="text-sm text-ink/55 mt-2">We sent a code to <span class="font-medium text-ink">{{ phone_number }}</span></p>
   </div>
-  <form method="post" class="space-y-4">
-    {% csrf_token %}
-    {{ form.code }}
-    {% if form.code.errors %}<p class="text-clayred text-xs">{{ form.code.errors.0 }}</p>{% endif %}
-    <button class="w-full bg-forest hover:bg-forest-light text-sand font-semibold py-3 rounded-full transition">Verify &amp; Continue</button>
-  </form>
-  <form method="post" action="{% url 'accounts:resend_otp' %}" class="mt-4 text-center">
-    {% csrf_token %}
-    <button class="text-sm text-forest/60 hover:text-gold underline">Didn't get a code? Resend</button>
-  </form>
+  <div class="card-frame p-8">
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {{ form.code }}
+      {% if form.code.errors %}<p class="text-clay text-xs">{{ form.code.errors.0 }}</p>{% endif %}
+      <button class="w-full bg-ink hover:bg-moss-dark text-paper font-semibold py-3.5 transition">Verify &amp; Continue</button>
+    </form>
+    <form method="post" action="{% url 'accounts:resend_otp' %}" class="mt-5 text-center" id="resend-form">
+      {% csrf_token %}
+      <button id="resend-btn" class="text-xs font-mono uppercase tracking-wide text-ink/50 hover:text-brass-dim transition">Didn't get a code? Resend</button>
+    </form>
+  </div>
 </div>
+<script>
+  // 30s cooldown so people don't hammer the resend button. Since the form
+  // submit reloads this same page, the timestamp is kept in sessionStorage
+  // so the cooldown survives the round trip to the server and back.
+  (function () {
+    const btn = document.getElementById('resend-btn');
+    if (!btn) return;
+    const form = document.getElementById('resend-form');
+    const KEY = 'otp_resend_at';
+    const COOLDOWN = 30;
+    const original = btn.textContent;
+
+    function paint() {
+      const last = parseInt(sessionStorage.getItem(KEY) || '0', 10);
+      const remaining = COOLDOWN - Math.floor((Date.now() - last) / 1000);
+      if (remaining > 0) {
+        btn.disabled = true;
+        btn.textContent = 'Resend available in ' + remaining + 's';
+        setTimeout(paint, 1000);
+      } else {
+        btn.disabled = false;
+        btn.textContent = original;
+      }
+    }
+    form.addEventListener('submit', function () {
+      sessionStorage.setItem(KEY, String(Date.now()));
+    });
+    paint();
+  })();
+</script>
 {% endblock %}

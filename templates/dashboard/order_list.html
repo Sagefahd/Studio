@@ -1,25 +1,26 @@
 {% extends 'dashboard/_base.html' %}
+{% load humanize %}
 {% block title %}Orders — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h1 class="font-display text-2xl font-bold mb-4">Orders &amp; Payments</h1>
-<div class="flex flex-wrap gap-2 mb-5">
-  <a href="{% url 'dashboard:order_list' %}" class="px-4 py-1.5 rounded-full text-sm font-medium {% if not status_filter %}bg-forest text-sand{% else %}border border-forest/20 hover:border-gold hover:text-gold{% endif %}">All</a>
+<h1 class="font-display text-2xl font-medium mb-5">Orders &amp; Payments</h1>
+<div class="flex flex-wrap gap-2 mb-6">
+  <a href="{% url 'dashboard:order_list' %}" class="px-4 py-1.5 text-xs font-mono uppercase tracking-wide {% if not status_filter %}bg-ink text-paper{% else %}border hairline hover:border-brass hover:text-brass-dim{% endif %}">All</a>
   {% for value, label in statuses %}
-  <a href="?status={{ value }}" class="px-4 py-1.5 rounded-full text-sm font-medium {% if status_filter == value %}bg-forest text-sand{% else %}border border-forest/20 hover:border-gold hover:text-gold{% endif %}">{{ label }}</a>
+  <a href="?status={{ value }}" class="px-4 py-1.5 text-xs font-mono uppercase tracking-wide {% if status_filter == value %}bg-ink text-paper{% else %}border hairline hover:border-brass hover:text-brass-dim{% endif %}">{{ label }}</a>
   {% endfor %}
 </div>
-<div class="bg-white rounded-2xl border border-forest/10 divide-y divide-forest/10">
+<div class="card-frame divide-y hairline">
   {% for order in orders %}
-  <a href="{% url 'dashboard:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-forest/5 transition text-sm flex-wrap gap-2">
-    <span class="font-medium w-16">#{{ order.id }}</span>
-    <span class="text-forest/70 flex-1 min-w-[120px]">{{ order.user.display_name }}</span>
-    <span class="text-forest/50">{{ order.contact_phone }}</span>
-    <span class="font-semibold">GHS {{ order.total_amount }}</span>
-    <span class="text-xs {% if order.deposit_paid %}text-forest-light{% else %}text-clayred{% endif %}">Deposit: {% if order.deposit_paid %}Paid{% else %}Pending{% endif %}</span>
-    <span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">{{ order.get_status_display }}</span>
+  <a href="{% url 'dashboard:order_detail' order.id %}" class="flex items-center justify-between p-4 hover:bg-ink/5 transition text-sm flex-wrap gap-2">
+    <span class="font-mono font-medium w-16">#{{ order.id }}</span>
+    <span class="text-ink/70 flex-1 min-w-[120px]">{{ order.user.display_name }}</span>
+    <span class="text-ink/50 font-mono text-xs">{{ order.contact_phone }}</span>
+    <span class="font-semibold">GHS {{ order.total_amount|floatformat:2|intcomma }}</span>
+    <span class="text-xs font-mono {% if order.deposit_paid %}text-moss{% else %}text-clay{% endif %}">Deposit: {% if order.deposit_paid %}Paid{% else %}Pending{% endif %}</span>
+    <span class="text-xs font-mono uppercase px-2.5 py-1 bg-brass/10 text-brass-dim">{{ order.get_status_display }}</span>
   </a>
   {% empty %}
-  <p class="p-6 text-sm text-forest/50 text-center">No orders found.</p>
+  <p class="p-6 text-sm text-ink/50 text-center">No orders found.</p>
   {% endfor %}
 </div>
 {% endblock %}

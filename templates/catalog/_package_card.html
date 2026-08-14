@@ -1,23 +1,25 @@
-<a href="{{ package.get_absolute_url }}" class="group bg-white rounded-2xl border border-forest/10 overflow-hidden hover:shadow-lg transition flex flex-col">
-  <div class="aspect-[4/3] bg-forest/5 relative overflow-hidden">
+{% load humanize %}
+<a href="{{ package.get_absolute_url }}" class="group card-frame overflow-hidden flex flex-col hover:border-ink/40 transition-colors">
+  <div class="aspect-[4/3] bg-ink/5 relative overflow-hidden">
     {% if package.image %}
-      <img src="{{ package.image.url }}" alt="{{ package.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+      <img src="{{ package.image.url }}" alt="{{ package.name }}" class="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105 transition duration-500">
     {% else %}
-      <div class="w-full h-full flex items-center justify-center text-forest/20"><i class="bi bi-camera text-4xl"></i></div>
+      <div class="w-full h-full flex items-center justify-center text-ink/15"><i class="bi bi-camera text-4xl"></i></div>
     {% endif %}
-    <span class="absolute top-2 left-2 bg-forest/90 text-gold-light text-[11px] font-semibold px-2 py-1 rounded-full">{{ package.category.name }}</span>
+    <span class="absolute top-3 left-3 bg-ink/90 text-brass-light text-[10px] font-mono uppercase tracking-widest px-2.5 py-1">{{ package.category.name }}</span>
+    {% if forloop.counter %}<span class="absolute bottom-3 right-3 font-mono text-[11px] text-white/80 bg-ink/60 px-2 py-0.5">{{ forloop.counter|stringformat:"02d" }}</span>{% endif %}
   </div>
-  <div class="p-4 flex-1 flex flex-col">
-    <h3 class="font-display font-bold text-base mb-1">{{ package.name }}</h3>
-    {% if package.short_description %}<p class="text-xs text-forest/60 mb-2 line-clamp-2">{{ package.short_description }}</p>{% endif %}
+  <div class="p-5 flex-1 flex flex-col">
+    <h3 class="font-display font-semibold text-lg mb-1 group-hover:text-clay transition-colors">{{ package.name }}</h3>
+    {% if package.short_description %}<p class="text-xs text-ink/55 mb-3 line-clamp-2">{{ package.short_description }}</p>{% endif %}
     {% if package.features.all %}
-    <ul class="text-xs text-forest/60 mb-3 space-y-0.5">
-      {% for f in package.features.all|slice:":3" %}<li class="flex gap-1"><i class="bi bi-check2 text-gold"></i>{{ f.text }}</li>{% endfor %}
+    <ul class="text-xs text-ink/60 mb-4 space-y-1">
+      {% for f in package.features.all|slice:":3" %}<li class="flex gap-1.5"><i class="bi bi-check2 text-brass-dim mt-0.5"></i>{{ f.text }}</li>{% endfor %}
     </ul>
     {% endif %}
-    <div class="mt-auto flex items-center justify-between pt-2">
-      <span class="font-display font-bold text-clayred">GHS {{ package.price }}</span>
-      <span class="text-xs font-semibold text-gold group-hover:underline">View &rarr;</span>
+    <div class="mt-auto flex items-center justify-between pt-3 border-t hairline">
+      <span class="font-display font-semibold text-clay">GHS {{ package.price|floatformat:2|intcomma }}</span>
+      <span class="text-xs font-mono uppercase text-brass-dim group-hover:text-clay transition-colors">View &rarr;</span>
     </div>
   </div>
 </a>

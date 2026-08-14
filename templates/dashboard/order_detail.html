@@ -1,58 +1,59 @@
 {% extends 'dashboard/_base.html' %}
+{% load humanize %}
 {% block title %}Order #{{ order.id }} — {{ SITE_NAME }}{% endblock %}
 {% block dashboard_content %}
-<h1 class="font-display text-2xl font-bold mb-6">Order #{{ order.id }}</h1>
+<h1 class="font-display text-2xl font-medium mb-6">Order #{{ order.id }}</h1>
 <div class="grid md:grid-cols-3 gap-6">
   <div class="md:col-span-2 space-y-6">
-    <div class="bg-white rounded-2xl border border-forest/10 p-6">
-      <h2 class="font-semibold mb-3">Customer Details</h2>
-      <p class="text-sm mb-1"><strong>Name:</strong> {{ order.user.display_name }}</p>
-      <p class="text-sm mb-1"><strong>Phone:</strong> {{ order.contact_phone }}</p>
-      <p class="text-sm mb-1"><strong>Location:</strong> {{ order.location }}</p>
-      {% if order.preferred_date %}<p class="text-sm mb-1"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
+    <div class="card-frame p-6">
+      <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-4">Customer Details</h2>
+      <p class="text-sm mb-1.5"><strong>Name:</strong> {{ order.user.display_name }}</p>
+      <p class="text-sm mb-1.5"><strong>Phone:</strong> {{ order.contact_phone }}</p>
+      <p class="text-sm mb-1.5"><strong>Location:</strong> {{ order.location }}</p>
+      {% if order.preferred_date %}<p class="text-sm mb-1.5"><strong>Preferred date:</strong> {{ order.preferred_date }}</p>{% endif %}
       {% if order.notes %}<p class="text-sm"><strong>Notes:</strong> {{ order.notes }}</p>{% endif %}
-      <a href="https://wa.me/{{ order.contact_phone }}" target="_blank" class="inline-flex items-center gap-2 mt-4 bg-[#25D366] hover:bg-[#1ebe5b] text-white text-sm font-semibold px-4 py-2 rounded-full transition"><i class="bi bi-whatsapp"></i>Message Customer</a>
+      <a href="https://wa.me/{{ order.contact_phone }}" target="_blank" class="inline-flex items-center gap-2 mt-5 bg-[#25D366] hover:bg-[#1ebe5b] text-white text-sm font-semibold px-4 py-2.5 transition"><i class="bi bi-whatsapp"></i>Message Customer</a>
     </div>
 
-    <div class="bg-white rounded-2xl border border-forest/10">
-      <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Items</h2></div>
-      <div class="divide-y divide-forest/10">
+    <div class="card-frame">
+      <div class="p-5 border-b hairline"><h2 class="font-mono uppercase text-xs tracking-widest text-ink/50">Items</h2></div>
+      <div class="divide-y hairline">
         {% for item in order.items.all %}
         <div class="flex justify-between p-4 text-sm">
           <span>{{ item.quantity }} &times; {{ item.package_name }}</span>
-          <span class="font-semibold">GHS {{ item.subtotal }}</span>
+          <span class="font-semibold">GHS {{ item.subtotal|floatformat:2|intcomma }}</span>
         </div>
         {% endfor %}
       </div>
-      <div class="flex justify-between font-bold p-4 border-t border-forest/10"><span>Total</span><span>GHS {{ order.total_amount }}</span></div>
+      <div class="flex justify-between font-display font-semibold p-4 border-t hairline"><span>Total</span><span>GHS {{ order.total_amount|floatformat:2|intcomma }}</span></div>
     </div>
   </div>
 
   <div class="space-y-6">
-    <div class="bg-white rounded-2xl border border-forest/10 p-6">
-      <h2 class="font-semibold mb-3">Update Status</h2>
+    <div class="card-frame p-6">
+      <h2 class="font-mono uppercase text-xs tracking-widest text-ink/50 mb-4">Update Status</h2>
       <form method="post" class="space-y-3">
         {% csrf_token %}
         {{ form.status }}
-        <button type="submit" class="w-full bg-forest hover:bg-forest-light text-sand font-semibold py-2.5 rounded-full transition">Save Status</button>
+        <button type="submit" class="w-full bg-ink hover:bg-moss-dark text-paper font-semibold py-2.5 transition">Save Status</button>
       </form>
     </div>
 
-    <div class="bg-white rounded-2xl border border-forest/10">
-      <div class="p-5 border-b border-forest/10"><h2 class="font-semibold">Payment Info</h2></div>
-      <div class="divide-y divide-forest/10">
+    <div class="card-frame">
+      <div class="p-5 border-b hairline"><h2 class="font-mono uppercase text-xs tracking-widest text-ink/50">Payment Info</h2></div>
+      <div class="divide-y hairline">
         {% for payment in order.payments.all %}
         <div class="p-4">
           <div class="flex justify-between text-sm mb-1">
             <span>{{ payment.get_payment_type_display }}</span>
-            {% if payment.status == 'successful' %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-forest-light/10 text-forest-light">Successful</span>
-            {% elif payment.status == 'failed' %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-clayred/10 text-clayred">Failed</span>
-            {% else %}<span class="text-xs font-medium px-2 py-1 rounded-full bg-gold/10 text-gold">Pending</span>{% endif %}
+            {% if payment.status == 'successful' %}<span class="text-xs font-mono uppercase px-2 py-1 bg-moss/10 text-moss">Successful</span>
+            {% elif payment.status == 'failed' %}<span class="text-xs font-mono uppercase px-2 py-1 bg-clay/10 text-clay">Failed</span>
+            {% else %}<span class="text-xs font-mono uppercase px-2 py-1 bg-brass/10 text-brass-dim">Pending</span>{% endif %}
           </div>
-          <p class="text-xs text-forest/50">GHS {{ payment.amount }} &middot; {{ payment.phone_number }} &middot; {{ payment.created_at|date:"d M Y H:i" }}</p>
+          <p class="text-xs text-ink/50 font-mono">GHS {{ payment.amount|floatformat:2|intcomma }} &middot; {{ payment.phone_number }} &middot; {{ payment.created_at|date:"d M Y H:i" }}</p>
         </div>
         {% empty %}
-        <p class="p-5 text-sm text-forest/50">No payments recorded yet.</p>
+        <p class="p-5 text-sm text-ink/50">No payments recorded yet.</p>
         {% endfor %}
       </div>
     </div>

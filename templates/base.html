@@ -11,104 +11,139 @@
     theme: {
       extend: {
         colors: {
-          forest: { DEFAULT: '#1E2A22', dark: '#141D18', light: '#2E4234' },
-          gold: { DEFAULT: '#C9A24B', light: '#E4C983' },
-          clayred: '#B5482A',
-          sand: '#F7F3EC',
+          ink: { DEFAULT: '#15140F', dark: '#0B0A08', soft: '#232019' },
+          paper: { DEFAULT: '#F4EFE4', dim: '#EAE2D0' },
+          moss: { DEFAULT: '#3F5142', dark: '#2A382E', light: '#5C7360' },
+          brass: { DEFAULT: '#C79A46', light: '#E2C57E', dim: '#A9823A' },
+          clay: { DEFAULT: '#BC4E2C', dark: '#9A3E22' },
         },
         fontFamily: {
           display: ['"Fraunces"', 'serif'],
           body: ['"Inter"', 'sans-serif'],
-        }
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
       }
     }
   }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,400..900,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <style>
-  body { font-family: 'Inter', sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background-color: #F4EFE4; }
   h1, h2, h3, h4, .font-display { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* subtle film-grain texture over the whole page */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    opacity: .035; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   .hero-texture{ background-image:url('{% static "img/hero-bg.jpg" %}'); background-size:cover; background-position:center; }
+
+  .hairline { border-color: rgba(21,20,15,.12); }
+  .card-frame { border: 1px solid rgba(21,20,15,.12); background: #fff; }
+  .idx::before { content: attr(data-idx); font-family: 'JetBrains Mono', monospace; }
+
+  ::selection { background: #C79A46; color: #15140F; }
+
+  /* scrolling ticker */
+  .ticker-track { display: inline-flex; animation: ticker 26s linear infinite; }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* nav shrinks / solidifies on scroll */
+  #site-header { transition: background-color .35s ease, padding .35s ease, box-shadow .35s ease; }
+  #site-header.solid { background-color: #15140F; box-shadow: 0 8px 24px -12px rgba(0,0,0,.4); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .underline-input { background: transparent; border: none; border-bottom: 1.5px solid rgba(21,20,15,.25); border-radius: 0; padding: .55rem .1rem; width: 100%; transition: border-color .2s ease; }
+  .underline-input:focus { outline: none; border-color: #C79A46; }
 </style>
 {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-sand text-forest min-h-screen flex flex-col">
+<body class="bg-paper text-ink min-h-screen flex flex-col antialiased">
 
-<header class="bg-forest text-sand sticky top-0 z-40 shadow-md">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4 flex-wrap">
-    <a href="{% url 'core:home' %}" class="font-display text-2xl font-bold tracking-tight text-gold flex items-center gap-2">
-      <i class="bi bi-camera-fill"></i>{{ SITE_NAME }}
+<header id="site-header" class="bg-ink text-paper sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center gap-6 flex-wrap">
+    <a href="{% url 'core:home' %}" class="font-display text-xl md:text-2xl font-bold tracking-tight text-paper flex items-center gap-2 group">
+      <span class="w-2 h-2 rounded-full bg-brass inline-block group-hover:scale-125 transition-transform"></span>
+      {{ SITE_NAME }}
     </a>
 
-    <nav class="flex items-center gap-4 ml-auto text-sm font-medium flex-wrap">
-      <a href="{% url 'catalog:package_list' %}" class="hover:text-gold transition">Packages</a>
-      <a href="{% url 'announcements:list' %}" class="hover:text-gold transition">Announcements</a>
-      <a href="{% url 'core:about' %}" class="hover:text-gold transition">About</a>
+    <nav class="flex items-center gap-5 ml-auto text-sm font-mono uppercase tracking-wide flex-wrap">
+      <a href="{% url 'catalog:package_list' %}" class="hover:text-brass transition">Packages</a>
+      <a href="{% url 'announcements:list' %}" class="hover:text-brass transition">Journal</a>
+      <a href="{% url 'core:about' %}" class="hover:text-brass transition">Studio</a>
       {% if user.is_authenticated %}
-        <a href="{% url 'orders:order_list' %}" class="hover:text-gold transition">My Orders</a>
+        <a href="{% url 'orders:order_list' %}" class="hover:text-brass transition">Orders</a>
         {% if user.is_owner or user.is_staff %}
-          <a href="{% url 'dashboard:overview' %}" class="hover:text-gold transition">Dashboard</a>
+          <a href="{% url 'dashboard:overview' %}" class="hover:text-brass transition">Dashboard</a>
         {% endif %}
         <div class="relative group">
-          <button class="hover:text-gold transition flex items-center gap-1"><i class="bi bi-person-circle"></i> {{ user.display_name }}</button>
-          <div class="absolute right-0 mt-1 w-44 bg-white text-forest rounded-xl shadow-lg border border-forest/10 py-2 hidden group-hover:block z-50">
-            <a href="{% url 'accounts:complete_profile' %}" class="block px-4 py-2 text-sm hover:bg-forest/5">Edit Profile</a>
-            <a href="{% url 'accounts:logout' %}" class="block px-4 py-2 text-sm hover:bg-forest/5">Logout</a>
+          <button class="hover:text-brass transition flex items-center gap-1 normal-case font-body"><i class="bi bi-person-circle"></i> {{ user.display_name }}</button>
+          <div class="absolute right-0 mt-2 w-44 bg-paper text-ink border hairline shadow-xl py-2 hidden group-hover:block z-50 normal-case font-body">
+            <a href="{% url 'accounts:complete_profile' %}" class="block px-4 py-2 text-sm hover:bg-ink/5">Edit Profile</a>
+            <a href="{% url 'accounts:logout' %}" class="block px-4 py-2 text-sm hover:bg-ink/5">Logout</a>
           </div>
         </div>
       {% else %}
-        <a href="{% url 'accounts:login' %}" class="bg-gold hover:bg-gold-light text-forest font-semibold px-4 py-2 rounded-full transition">Login / Sign up</a>
+        <a href="{% url 'accounts:login' %}" class="bg-brass hover:bg-brass-light text-ink font-semibold px-4 py-2 normal-case font-body transition">Login / Sign up</a>
       {% endif %}
-      <a href="{% url 'orders:cart_detail' %}" class="relative hover:text-gold transition" aria-label="Selection">
+      <a href="{% url 'orders:cart_detail' %}" class="relative hover:text-brass transition" aria-label="Selection">
         <i class="bi bi-bag-check text-lg"></i>
-        {% if request.session.cart %}<span class="absolute -top-2 -right-2 bg-clayred text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">{{ request.session.cart|length }}</span>{% endif %}
+        {% if request.session.cart %}<span class="absolute -top-2 -right-2 bg-clay text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center font-body">{{ request.session.cart|length }}</span>{% endif %}
       </a>
     </nav>
   </div>
 </header>
 
 {% if messages %}
-<div class="max-w-7xl mx-auto w-full px-4 pt-4 space-y-2">
+<div class="max-w-7xl mx-auto w-full px-5 pt-4 space-y-2">
   {% for message in messages %}
-  <div class="rounded-lg px-4 py-3 text-sm font-medium
-      {% if message.tags == 'error' %} bg-clayred/10 text-clayred border border-clayred/30
-      {% elif message.tags == 'success' %} bg-forest-light/10 text-forest-light border border-forest-light/30
-      {% else %} bg-gold/10 text-gold border border-gold/40 {% endif %}">
+  <div class="px-4 py-3 text-sm font-medium border-l-4
+      {% if message.tags == 'error' %} bg-clay/10 text-clay-dark border-clay
+      {% elif message.tags == 'success' %} bg-moss/10 text-moss-dark border-moss
+      {% else %} bg-brass/10 text-brass-dim border-brass {% endif %}">
     {{ message }}
   </div>
   {% endfor %}
 </div>
 {% endif %}
 
-<main class="flex-1 max-w-7xl mx-auto w-full px-4 py-8">
+<main class="flex-1 max-w-7xl mx-auto w-full px-5 py-10">
 {% block content %}{% endblock %}
 </main>
 
-<footer class="bg-forest-dark text-sand/70 text-sm py-10 mt-12">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="grid md:grid-cols-3 gap-8 mb-8">
+<footer class="bg-ink text-paper/70 text-sm mt-16">
+  <div class="max-w-7xl mx-auto px-5 py-14">
+    <div class="grid md:grid-cols-3 gap-10 mb-10">
       <div>
-        <h5 class="font-display text-lg font-bold text-sand mb-2 flex items-center gap-2"><i class="bi bi-camera-fill text-gold"></i>{{ SITE_NAME }}</h5>
-        <p>Photoshoots, graphic design, video editing, drone &amp; 360&deg; shoots — capturing your moments with a creative eye.</p>
+        <h5 class="font-display text-2xl font-bold text-paper mb-3">{{ SITE_NAME }}</h5>
+        <p class="max-w-xs">Photoshoots, graphic design, video editing, drone &amp; 360&deg; shoots — capturing your moments with a creative eye.</p>
       </div>
       <div>
-        <h6 class="text-sand font-semibold mb-2">Quick Links</h6>
-        <ul class="space-y-1">
-          <li><a href="{% url 'catalog:package_list' %}" class="hover:text-gold transition">Packages</a></li>
-          <li><a href="{% url 'announcements:list' %}" class="hover:text-gold transition">Announcements</a></li>
-          <li><a href="{% url 'core:about' %}" class="hover:text-gold transition">About Us</a></li>
+        <h6 class="text-paper font-mono uppercase text-xs tracking-widest mb-3">Index</h6>
+        <ul class="space-y-2 font-mono text-xs uppercase tracking-wide">
+          <li><a href="{% url 'catalog:package_list' %}" class="hover:text-brass transition">— Packages</a></li>
+          <li><a href="{% url 'announcements:list' %}" class="hover:text-brass transition">— Journal</a></li>
+          <li><a href="{% url 'core:about' %}" class="hover:text-brass transition">— About the Studio</a></li>
         </ul>
       </div>
       <div>
-        <h6 class="text-sand font-semibold mb-2">Get in touch</h6>
-        <p class="mb-2"><i class="bi bi-whatsapp me-1"></i> +{{ WHATSAPP_NUMBER }}</p>
-        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="inline-block bg-[#25D366] hover:bg-[#1ebe5b] text-white text-xs font-semibold px-4 py-2 rounded-full transition">Chat on WhatsApp</a>
+        <h6 class="text-paper font-mono uppercase text-xs tracking-widest mb-3">Get in touch</h6>
+        <p class="mb-3">+{{ WHATSAPP_NUMBER }}</p>
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="inline-block bg-[#25D366] hover:bg-[#1ebe5b] text-white text-xs font-semibold px-4 py-2.5 transition">Chat on WhatsApp</a>
       </div>
     </div>
-    <div class="border-t border-sand/10 pt-4 text-center text-xs">
-      &copy; {% now "Y" %} {{ SITE_NAME }}. All rights reserved.
+    <div class="border-t border-paper/10 pt-6 flex items-center justify-between flex-wrap gap-2 font-mono text-xs uppercase tracking-wide text-paper/40">
+      <span>&copy; {% now "Y" %} {{ SITE_NAME }}</span>
+      <span>Est. Ghana</span>
     </div>
   </div>
 </footer>
@@ -118,6 +153,19 @@
    aria-label="Chat with us on WhatsApp">
   <i class="bi bi-whatsapp text-2xl leading-none block"></i>
 </a>
+
+<script>
+  // solidify header on scroll
+  const header = document.getElementById('site-header');
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > 8);
+  onScroll(); document.addEventListener('scroll', onScroll, { passive: true });
+
+  // scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 
 {% block extra_scripts %}{% endblock %}
 </body>

@@ -3,80 +3,97 @@
 {% block title %}{{ SITE_NAME }} — Photoshoots, Design, Video &amp; More{% endblock %}
 
 {% block content %}
-<section class="hero-texture bg-forest text-sand rounded-3xl px-8 py-16 md:py-20 mb-12 relative overflow-hidden">
-  <div class="absolute inset-0 bg-gradient-to-br from-forest-dark/90 via-forest/80 to-forest-dark/95"></div>
-  <div class="relative z-10 max-w-xl">
-    <p class="uppercase tracking-widest text-gold text-xs font-semibold mb-3">Photography &middot; Design &middot; Video &middot; Drone &middot; 360&deg;</p>
-    <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-4">We capture your <span class="text-gold italic">story</span>, frame by frame.</h1>
-    <p class="text-sand/80 mb-6">From studio portraits to aerial drone shoots and immersive 360&deg; tours — pick a package, book your date, and pay just half upfront to secure it.</p>
-    <div class="flex flex-wrap gap-3">
-      <a href="{% url 'catalog:package_list' %}" class="inline-block bg-gold hover:bg-gold-light text-forest font-semibold px-6 py-3 rounded-full transition">Browse Packages</a>
-      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="inline-flex items-center gap-2 border border-sand/30 hover:border-gold hover:text-gold text-sand font-semibold px-6 py-3 rounded-full transition"><i class="bi bi-whatsapp"></i> Ask us anything</a>
+<section class="hero-texture bg-ink text-paper -mt-10 -mx-5 px-5 md:px-14 pt-20 pb-16 md:pt-28 md:pb-20 mb-3 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-ink-dark/95 via-ink/85 to-ink-dark/95"></div>
+  <div class="relative z-10 max-w-3xl">
+    <p class="font-mono uppercase tracking-[0.3em] text-brass text-xs mb-5">Photography — Design — Video — Drone — 360&deg;</p>
+    <h1 class="font-display text-5xl md:text-7xl font-medium leading-[0.98] mb-6">We capture your<br><span class="italic text-brass">story,</span> frame by frame.</h1>
+    <p class="text-paper/70 mb-8 max-w-lg text-base md:text-lg">From studio portraits to aerial drone shoots and immersive 360&deg; tours — pick a package, book your date, and pay just half upfront to secure it.</p>
+    <div class="flex flex-wrap gap-4 items-center">
+      <a href="{% url 'catalog:package_list' %}" class="inline-block bg-brass hover:bg-brass-light text-ink font-semibold px-7 py-3.5 transition">Browse Packages</a>
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" class="inline-flex items-center gap-2 border border-paper/25 hover:border-brass hover:text-brass text-paper font-semibold px-7 py-3.5 transition"><i class="bi bi-whatsapp"></i> Ask us anything</a>
     </div>
   </div>
 </section>
 
-{% if announcements %}
-<section class="mb-12">
-  <div class="flex items-center justify-between mb-4">
-    <h2 class="font-display text-2xl font-bold">Announcements &amp; Upcoming Events</h2>
-    <a href="{% url 'announcements:list' %}" class="text-xs text-gold hover:underline">View all &rarr;</a>
+<!-- scrolling category ticker -->
+<div class="bg-brass text-ink -mx-5 px-5 overflow-hidden border-b border-ink/10 mb-14 py-3">
+  <div class="ticker-track font-mono uppercase text-xs tracking-widest whitespace-nowrap">
+    {% for i in "12" %}
+      {% for cat in categories %}<span class="mx-4">{{ cat.name }}</span><span class="mx-1 text-ink/40">&#9670;</span>{% endfor %}
+      <span class="mx-4">50% Deposit To Book</span><span class="mx-1 text-ink/40">&#9670;</span>
+      <span class="mx-4">Pay The Rest On Delivery</span><span class="mx-1 text-ink/40">&#9670;</span>
+    {% endfor %}
   </div>
-  <div class="grid md:grid-cols-3 gap-5">
+</div>
+
+{% if announcements %}
+<section class="mb-16 reveal">
+  <div class="flex items-end justify-between mb-6 border-b hairline pb-3">
+    <h2 class="font-mono uppercase tracking-widest text-xs text-ink/50" data-idx="— 01 / ">Announcements &amp; Upcoming Events</h2>
+    <a href="{% url 'announcements:list' %}" class="text-xs font-mono uppercase text-brass-dim hover:text-clay transition">View all &rarr;</a>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6">
     {% for a in announcements %}
-    <a href="{% url 'announcements:detail' a.pk %}" class="block bg-white rounded-2xl border border-forest/10 border-l-4 border-l-gold p-5 hover:shadow-lg transition">
-      {% if a.is_upcoming %}<span class="inline-block bg-gold/10 text-gold text-xs font-bold px-2 py-1 rounded-full mb-2">Upcoming Event</span>{% endif %}
-      <h3 class="font-display font-bold mb-1">{{ a.title }}</h3>
-      <p class="text-sm text-forest/60 mb-2">{{ a.body|truncatewords:20 }}</p>
-      <span class="text-xs text-gold font-semibold">Read more &rarr;</span>
+    <a href="{% url 'announcements:detail' a.pk %}" class="group block card-frame border-l-2 border-l-clay p-6 hover:border-l-brass transition-colors">
+      {% if a.is_upcoming %}<span class="inline-block font-mono text-[10px] uppercase tracking-widest text-clay mb-3">&#9679; Upcoming Event</span>{% endif %}
+      <h3 class="font-display text-lg font-semibold mb-2 group-hover:text-clay transition-colors">{{ a.title }}</h3>
+      <p class="text-sm text-ink/60 mb-4">{{ a.body|truncatewords:20 }}</p>
+      <span class="text-xs font-mono uppercase text-brass-dim">Read more &rarr;</span>
     </a>
     {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="mb-12">
-  <h2 class="font-display text-2xl font-bold mb-4">What we do</h2>
-  <div class="flex gap-3 overflow-x-auto pb-2">
+<section class="mb-16 reveal">
+  <div class="flex items-end justify-between mb-6 border-b hairline pb-3">
+    <h2 class="font-mono uppercase tracking-widest text-xs text-ink/50">What we do</h2>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-px bg-ink/10 border hairline">
     {% for cat in categories %}
     <a href="{{ cat.get_absolute_url }}"
-       class="shrink-0 bg-white border border-forest/10 rounded-xl px-5 py-4 text-sm font-medium hover:border-gold hover:text-gold transition flex flex-col items-center gap-2 min-w-[110px]">
-      <i class="bi {{ cat.icon|default:'bi-camera' }} text-2xl text-clayred"></i>
-      {{ cat.name }}
+       class="group bg-paper hover:bg-ink px-5 py-8 text-center transition-colors flex flex-col items-center gap-3">
+      <i class="bi {{ cat.icon|default:'bi-camera' }} text-3xl text-clay group-hover:text-brass transition-colors"></i>
+      <span class="text-sm font-medium group-hover:text-paper transition-colors">{{ cat.name }}</span>
     </a>
     {% empty %}
-    <p class="text-forest/60 text-sm">No categories yet — add some from the dashboard.</p>
+    <p class="text-ink/60 text-sm p-6 col-span-5">No categories yet — add some from the dashboard.</p>
     {% endfor %}
   </div>
 </section>
 
 {% if featured_packages %}
-<section class="mb-12">
-  <h2 class="font-display text-2xl font-bold mb-4">Featured Packages</h2>
-  <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+<section class="mb-16 reveal">
+  <div class="flex items-end justify-between mb-6 border-b hairline pb-3">
+    <h2 class="font-mono uppercase tracking-widest text-xs text-ink/50">Featured Packages</h2>
+    <a href="{% url 'catalog:package_list' %}" class="text-xs font-mono uppercase text-brass-dim hover:text-clay transition">See all &rarr;</a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
     {% for pkg in featured_packages %}
-      {% include 'catalog/_package_card.html' with package=pkg %}
+      {% include 'catalog/_package_card.html' with package=pkg forloop_counter=forloop.counter %}
     {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="bg-white rounded-3xl border border-forest/10 py-12 px-8">
-  <div class="grid md:grid-cols-3 gap-8 text-center">
+<section class="bg-ink text-paper -mx-5 px-5 md:px-14 py-14 reveal">
+  <p class="font-mono uppercase tracking-widest text-xs text-brass mb-8 text-center">How booking works</p>
+  <div class="grid md:grid-cols-3 gap-10 md:gap-6 text-center max-w-4xl mx-auto">
     <div>
-      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">1</div>
-      <h3 class="font-display font-bold mb-2">Choose your package(s)</h3>
-      <p class="text-sm text-forest/60">Mix and match photoshoots, design, video, drone or 360&deg; packages.</p>
+      <div class="font-display text-5xl text-brass/40 mb-3">01</div>
+      <h3 class="font-display text-lg font-semibold mb-2">Choose your package(s)</h3>
+      <p class="text-sm text-paper/60">Mix and match photoshoots, design, video, drone or 360&deg; packages.</p>
     </div>
     <div>
-      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">2</div>
-      <h3 class="font-display font-bold mb-2">Pay 50% to book</h3>
-      <p class="text-sm text-forest/60">Secure your date with a deposit via MTN MoMo — settle the rest after your service.</p>
+      <div class="font-display text-5xl text-brass/40 mb-3">02</div>
+      <h3 class="font-display text-lg font-semibold mb-2">Pay 50% to book</h3>
+      <p class="text-sm text-paper/60">Secure your date with a deposit via MTN MoMo — settle the rest after your service.</p>
     </div>
     <div>
-      <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3 font-display font-bold text-lg">3</div>
-      <h3 class="font-display font-bold mb-2">We deliver</h3>
-      <p class="text-sm text-forest/60">Our team handles your shoot or project, then you settle the balance.</p>
+      <div class="font-display text-5xl text-brass/40 mb-3">03</div>
+      <h3 class="font-display text-lg font-semibold mb-2">We deliver</h3>
+      <p class="text-sm text-paper/60">Our team handles your shoot or project, then you settle the balance.</p>
     </div>
   </div>
 </section>
