@@ -1,19 +1,30 @@
 {% extends 'base.html' %}
 {% load humanize %}
-{% block title %}Pay with MTN MoMo — {{ SITE_NAME }}{% endblock %}
+{% block title %}Pay {% if provider == 'nalo' %}Mobile Money{% else %}with MTN MoMo{% endif %} — {{ SITE_NAME }}{% endblock %}
 {% block content %}
 <div class="max-w-md mx-auto mt-6 card-frame p-8">
   <p class="text-xs font-mono uppercase tracking-widest text-brass-dim mb-2 text-center">{{ payment_type|title }} &middot; Order #{{ order.id }}</p>
-  <h1 class="font-display text-3xl font-medium mb-3 text-center">Pay with MTN MoMo</h1>
+  <h1 class="font-display text-3xl font-medium mb-3 text-center">Pay {% if provider == 'nalo' %}Mobile Money{% else %}with MTN MoMo{% endif %}</h1>
   <p class="text-center font-display text-4xl font-semibold text-clay mb-8">GHS {{ amount|floatformat:2|intcomma }}</p>
 
   <form method="post" class="space-y-5">
     {% csrf_token %}
     <div>
-      <label class="block text-xs font-mono uppercase tracking-wide text-ink/50 mb-1.5">MoMo Number</label>
+      <label class="block text-xs font-mono uppercase tracking-wide text-ink/50 mb-1.5">Mobile Money Number</label>
       <input type="text" name="momo_number" value="{{ order.contact_phone }}" placeholder="0244123456" required
              class="underline-input">
     </div>
+    {% if provider == 'nalo' %}
+    <div>
+      <label class="block text-xs font-mono uppercase tracking-wide text-ink/50 mb-1.5">Network</label>
+      <select name="network" class="underline-input">
+        <option value="MTN" {% if suggested_network == 'MTN' %}selected{% endif %}>MTN Mobile Money</option>
+        <option value="VODAFONE" {% if suggested_network == 'VODAFONE' %}selected{% endif %}>Vodafone Cash</option>
+        <option value="AIRTELTIGO" {% if suggested_network == 'AIRTELTIGO' %}selected{% endif %}>AirtelTigo Money</option>
+      </select>
+      <p class="text-xs text-ink/45 mt-1">We guessed this from your number — change it if it's wrong.</p>
+    </div>
+    {% endif %}
     <button type="submit" class="w-full bg-clay hover:bg-clay-dark text-white font-semibold py-3.5 transition flex items-center justify-center gap-2">
       <i class="bi bi-phone-vibrate"></i> Request Payment Prompt
     </button>

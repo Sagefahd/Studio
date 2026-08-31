@@ -103,7 +103,7 @@ DEPOSIT_PERCENTAGE = config('DEPOSIT_PERCENTAGE', default=50, cast=int)
 # ---------------------------------------------------------------------------
 # OTP / SMS settings
 # ---------------------------------------------------------------------------
-SMS_BACKEND = config('SMS_BACKEND', default='console')  # 'console' | 'arkesel'
+SMS_BACKEND = config('SMS_BACKEND', default='console')  # 'console' | 'arkesel' | 'nalo'
 ARKESEL_API_KEY = config('ARKESEL_API_KEY', default='')
 ARKESEL_SENDER_ID = config('ARKESEL_SENDER_ID', default='PHOTOSTUDIO')
 OTP_EXPIRY_MINUTES = config('OTP_EXPIRY_MINUTES', default=5, cast=int)
@@ -123,5 +123,52 @@ MOMO_BASE_URL = config(
     default='https://sandbox.momodeveloper.mtn.com' if MOMO_TARGET_ENVIRONMENT == 'sandbox'
     else 'https://proxy.momoapi.mtn.com'
 )
+
+# ---------------------------------------------------------------------------
+# Payment provider switch
+# ---------------------------------------------------------------------------
+# Which client payments/views.py uses to request deposit/balance payments:
+#   'mock' - no network calls, every request instantly succeeds (default, for
+#            local dev / demos before you have any provider credentials)
+#   'momo' - talks directly to MTN's own Collections API (payments/momo.py)
+#   'nalo' - talks to Nalo Solutions' payment gateway, which can route to
+#            MTN, Vodafone Cash or AirtelTigo Money from one integration
+#            (payments/nalo_pay.py)
+PAYMENT_PROVIDER = config('PAYMENT_PROVIDER', default='mock')
+
+# ---------------------------------------------------------------------------
+# Nalo Solutions integration (SMS/OTP + Payment)
+#
+# Sign up at https://nalosolutions.com/ (use the "Contact Us" / "Get Started"
+# link under Payment Solutions, or the Developers page) to request a
+# merchant account. Nalo will issue you SMS username/password and payment
+# merchant credentials, plus access to their private Postman API collection
+# with the exact endpoint paths and field names.
+#
+# IMPORTANT: the *_BASE_URL values below are best-effort placeholders built
+# from Nalo's own published integration packages (djangopayplus, nunyakata) -
+# the field names (order_id, customerName, amount, item_desc, payby,
+# callback_url for payments; username, password, source/destination/message
+# for SMS) are confirmed from those sources, but the literal endpoint path
+# and exact JSON key casing should be double-checked against the Postman
+# collection Nalo gives you once you sign up. See NALO_INTEGRATION.md.
+# ---------------------------------------------------------------------------
+NALO_SMS_BASE_URL = config(
+    'NALO_SMS_BASE_URL',
+    default='https://sms.nalosolutions.com/smsbackend/Resl_Nalo/send-message/'  # TODO confirm exact path
+)
+NALO_SMS_USERNAME = config('NALO_SMS_USERNAME', default='')
+NALO_SMS_PASSWORD = config('NALO_SMS_PASSWORD', default='')
+NALO_SMS_SENDER_ID = config('NALO_SMS_SENDER_ID', default='LensLight')
+
+NALO_PAYMENT_MODE = config('NALO_PAYMENT_MODE', default='mock')  # 'mock' | 'live'
+NALO_PAYMENT_BASE_URL = config(
+    'NALO_PAYMENT_BASE_URL',
+    default='https://api.nalosolutions.com/payment/paymentprocess'  # TODO confirm exact path
+)
+NALO_MERCHANT_ID = config('NALO_MERCHANT_ID', default='')
+NALO_PAYMENT_USERNAME = config('NALO_PAYMENT_USERNAME', default='')
+NALO_PAYMENT_PASSWORD = config('NALO_PAYMENT_PASSWORD', default='')
+NALO_PAYMENT_CALLBACK_URL = config('NALO_PAYMENT_CALLBACK_URL', default='')  # e.g. https://yourdomain.com/payments/callback/nalo/
 
 MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
